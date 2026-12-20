@@ -1,0 +1,36 @@
+# Johanna Marx Art
+
+A static artist portfolio for Johanna Marx. The site is plain HTML, CSS, and vanilla JavaScript, so it can be hosted on GitHub Pages or any static host.
+
+## Pages
+
+- `index.html` — home, with a featured artwork, Fine Art and Murals previews, and three process videos
+- `fine-art.html` — gallery grouped by year, with hover details and a lightbox
+- `murals.html` — mural projects
+- `process.html` — process writing and video links
+- `about.html` — bio, portrait, and awards / C.V.
+- `contact.html` — inquiry form and social links
+
+## Run locally
+
+From the project folder:
+
+```bash
+python3 -m http.server 43127 --bind 127.0.0.1
+```
+
+Then open `http://127.0.0.1:43127`.
+
+## Add or replace work
+
+- Fine art pieces live in `js/artwork-data.js`. Each entry can include `id`, `title`, `media`, `date`, `year`, `image`, `description`, and optional `sketches`.
+- Put new images in `images/fine-art/`, `images/murals/`, `images/process/`, or `images/about/` with lowercase hyphenated filenames.
+- Leave `image` empty to keep a labeled placeholder.
+
+## Still to fill in
+
+- Personal contact email
+- Substack URL
+- YouTube links for the painting/storytelling video and the Babadook timelapse
+- Remaining artwork, mural photos, and process thumbnails
+- Contact form backend. The form is laid out, but it is not connected yet.

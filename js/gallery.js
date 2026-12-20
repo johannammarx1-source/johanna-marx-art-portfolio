@@ -1,0 +1,130 @@
+(function () {
+  const gallery = document.querySelector("#fine-art-gallery");
+  const lightbox = document.querySelector("#lightbox");
+  if (!gallery || !lightbox || !window.ARTWORKS) return;
+
+  const years = [2026, 2025, 2024];
+  const artworks = window.ARTWORKS;
+  let currentIndex = 0;
+  let lastFocus = null;
+
+  const titleEl = lightbox.querySelector("#lightbox-title");
+  const metaEl = lightbox.querySelector("#lightbox-meta");
+  const descEl = lightbox.querySelector("#lightbox-description");
+  const figureEl = lightbox.querySelector("#lightbox-figure");
+  const sketchesEl = lightbox.querySelector("#lightbox-sketches");
+  const closeBtn = lightbox.querySelector(".lightbox-close");
+  const prevBtn = lightbox.querySelector("[data-lightbox-prev]");
+  const nextBtn = lightbox.querySelector("[data-lightbox-next]");
+
+  function mediaMarkup(artwork) {
+    if (artwork.image) {
+      return `<img src="${artwork.image}" alt="${artwork.title}">`;
+    }
+    return `<div class="placeholder">Image forthcoming</div>`;
+  }
+
+  function renderGallery() {
+    gallery.innerHTML = years
+      .map((year) => {
+        const pieces = artworks.filter((artwork) => artwork.year === year);
+        const cards = pieces
+          .map((artwork) => {
+            const index = artworks.indexOf(artwork);
+            return `
+              <button class="art-card" type="button" data-index="${index}">
+                <div class="art-media reveal">
+                  ${mediaMarkup(artwork)}
+                  <div class="art-overlay">
+                    <strong>${artwork.title}</strong>
+                    <span>${artwork.media}</span>
+                    <span>${artwork.date}</span>
+                  </div>
+                </div>
+              </button>
+            `;
+          })
+          .join("");
+        return `<section class="year-block"><h2>${year}</h2><div class="art-grid">${cards}</div></section>`;
+      })
+      .join("");
+  }
+
+  function renderLightbox(index) {
+    const artwork = artworks[index];
+    currentIndex = index;
+    titleEl.textContent = artwork.title;
+    metaEl.textContent = `${artwork.media} · ${artwork.date}`;
+    descEl.textContent = artwork.description;
+    figureEl.innerHTML = mediaMarkup(artwork);
+
+    const sketches = artwork.sketches || [];
+    sketchesEl.innerHTML = sketches
+      .map(
+        (sketch) => `
+          <figure class="sketch-block">
+            <img src="${sketch.image}" alt="${sketch.caption}">
+            <figcaption>${sketch.caption}</figcaption>
+          </figure>
+        `
+      )
+      .join("");
+  }
+
+  function openLightbox(index) {
+    lastFocus = document.activeElement;
+    renderLightbox(index);
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+
+  function step(delta) {
+    const next = (currentIndex + delta + artworks.length) % artworks.length;
+    renderLightbox(next);
+  }
+
+  renderGallery();
+
+  gallery.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-index]");
+    if (!card) return;
+    openLightbox(Number(card.dataset.index));
+  });
+
+  closeBtn.addEventListener("click", closeLightbox);
+  prevBtn.addEventListener("click", () => step(-1));
+  nextBtn.addEventListener("click", () => step(1));
+  lightbox.querySelector(".lightbox-backdrop").addEventListener("click", closeLightbox);
+
+  document.addEventListener("keydown", (event) => {
+    if (lightbox.hidden) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") step(-1);
+    if (event.key === "ArrowRight") step(1);
+  });
+
+  const revealItems = gallery.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  }
+})();
