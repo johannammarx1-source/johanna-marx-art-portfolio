@@ -50,6 +50,7 @@
   const status = document.querySelector("#form-status");
   if (form && status) {
     const submitBtn = form.querySelector(".contact-submit");
+    let submitted = false;
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -61,6 +62,7 @@
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
+        submitBtn.classList.remove("is-submitted");
       }
 
       try {
@@ -73,8 +75,13 @@
 
         if (response.ok) {
           form.reset();
+          submitted = true;
           status.textContent = "Thanks. Your message was sent.";
           status.classList.add("is-success");
+          if (submitBtn) {
+            submitBtn.textContent = "Submitted";
+            submitBtn.classList.add("is-submitted");
+          }
           return;
         }
 
@@ -87,7 +94,7 @@
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = "Submit";
+          if (!submitted) submitBtn.textContent = "Submit";
         }
       }
     });

@@ -657,6 +657,13 @@ button.btn.contact-submit {
   cursor: wait;
 }
 
+button.btn.contact-submit.is-submitted,
+button.btn.contact-submit.is-submitted:hover {
+  background: var(--accent);
+  opacity: 1;
+  cursor: default;
+}
+
 .connect-list {
   display: grid;
   gap: 0.7rem;
