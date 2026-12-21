@@ -715,6 +715,10 @@ button.btn.contact-submit.is-submitted:hover {
   margin: 1.5rem 0 2rem;
 }
 
+body[data-page="home"] .video-grid {
+  margin: 0;
+}
+
 .video-card {
   text-decoration: none;
 }
