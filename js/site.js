@@ -49,10 +49,47 @@
   const form = document.querySelector("#contact-form");
   const status = document.querySelector("#form-status");
   if (form && status) {
-    form.addEventListener("submit", (event) => {
+    const submitBtn = form.querySelector(".contact-submit");
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      status.textContent =
-        "This form is not connected yet. Please use the email above, or send the form service you want to use.";
+      status.textContent = "";
+      status.classList.remove("is-error", "is-success");
+
+      if (!form.reportValidity()) return;
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        const data = await response.json().catch(() => ({}));
+
+        if (response.ok) {
+          form.reset();
+          status.textContent = "Thanks. Your message was sent.";
+          status.classList.add("is-success");
+          return;
+        }
+
+        const fieldError = Array.isArray(data.errors) && data.errors[0] && data.errors[0].message;
+        status.textContent = fieldError || "Something went wrong. Please try again, or use the email above.";
+        status.classList.add("is-error");
+      } catch (error) {
+        status.textContent = "Something went wrong. Please try again, or use the email above.";
+        status.classList.add("is-error");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit";
+        }
+      }
     });
   }
 })();

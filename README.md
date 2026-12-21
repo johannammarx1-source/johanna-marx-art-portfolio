@@ -9,7 +9,7 @@ A static artist portfolio for Johanna Marx. The site is plain HTML, CSS, and van
 - `murals.html` — mural projects. Click a mural title to open its details and progress photos.
 - `process.html` — process writing and video links
 - `about.html` — bio, portrait, and awards / C.V.
-- `contact.html` — inquiry form and a Connect list of social links
+- `contact.html` — inquiry form connected to Formspree, plus a Connect list of social links
 
 ## Run locally
 
@@ -35,4 +35,4 @@ Then open `http://127.0.0.1:43127`.
 - YouTube links for the painting/storytelling video and the Babadook timelapse
 - Remaining artwork photos and process thumbnails
 - Mural dimensions, descriptions, and progress photos
-- Contact form backend. The form is laid out, but it is not connected yet. A free Formspree form can be wired once you create one and share the form endpoint.
+- Personal contact email. The form sends through Formspree. Confirm the first Formspree message in the inbox tied to that form if Formspree asks.

@@ -644,6 +644,19 @@ button.btn.contact-submit {
   text-align: center;
 }
 
+.form-status.is-success {
+  color: var(--ink);
+}
+
+.form-status.is-error {
+  color: var(--accent);
+}
+
+.contact-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
 .connect-list {
   display: grid;
   gap: 0.7rem;
