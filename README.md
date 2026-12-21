@@ -6,7 +6,7 @@ A static artist portfolio for Johanna Marx. The site is plain HTML, CSS, and van
 
 - `index.html` — home, with a featured artwork, Fine Art and Murals previews, and three process videos
 - `fine-art.html` — gallery grouped by year, with hover details and a lightbox
-- `murals.html` — mural projects
+- `murals.html` — mural projects. Click a mural title to open its details and progress photos.
 - `process.html` — process writing and video links
 - `about.html` — bio, portrait, and awards / C.V.
 - `contact.html` — inquiry form and social links
@@ -24,6 +24,7 @@ Then open `http://127.0.0.1:43127`.
 ## Add or replace work
 
 - Fine art pieces live in `js/artwork-data.js`. Each entry can include `id`, `title`, `media`, `date`, `dimensions`, `year`, `image`, `description`, optional `status`, and optional `sketches`. Dimensions use the form `14in x 11in`. A `status` such as `In progress` appears in the lightbox after the dimensions.
+- Murals live in `js/mural-data.js`. Each entry can include `id`, `title`, `place`, `date`, `dimensions`, `image`, `description`, and `progress` photos. Dimensions use the form `##in x ##in`. Leave a progress `image` empty to keep a placeholder. Update the matching place, date, dimensions, and description on `murals.html` as well.
 - Put new images in `images/fine-art/`, `images/murals/`, `images/process/`, or `images/about/` with lowercase hyphenated filenames.
 - Leave `image` empty to keep a labeled placeholder.
 
@@ -33,4 +34,5 @@ Then open `http://127.0.0.1:43127`.
 - Substack URL
 - YouTube links for the painting/storytelling video and the Babadook timelapse
 - Remaining artwork photos and process thumbnails
+- Mural dimensions, descriptions, and progress photos
 - Contact form backend. The form is laid out, but it is not connected yet.
