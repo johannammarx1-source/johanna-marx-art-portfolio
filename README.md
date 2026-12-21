@@ -32,7 +32,7 @@ Then open `http://127.0.0.1:43127`.
 
 - Personal contact email
 - Substack URL
-- YouTube links for the painting/storytelling video and the Babadook timelapse
-- Remaining artwork photos and process thumbnails
+- Remaining artwork photos
+- Process page video links and captions, once those details are confirmed
 - Mural dimensions, descriptions, and progress photos
 - Personal contact email. The form sends through Formspree. Confirm the first Formspree message in the inbox tied to that form if Formspree asks.
