@@ -28,6 +28,30 @@
     });
   }
 
+  const homeSections = document.querySelectorAll(".home-sections .section");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (homeSections.length && !reducedMotion && "IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-inview");
+          sectionObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+    );
+    homeSections.forEach((section) => {
+      const top = section.getBoundingClientRect().top;
+      if (top < window.innerHeight * 0.9) {
+        section.classList.add("is-inview");
+        return;
+      }
+      section.classList.add("await-inview");
+      sectionObserver.observe(section);
+    });
+  }
+
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(

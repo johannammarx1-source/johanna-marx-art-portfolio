@@ -7,6 +7,8 @@
   const artworks = window.ARTWORKS;
   let currentIndex = 0;
   let lastFocus = null;
+  let originEl = null;
+  let closing = false;
 
   const titleEl = lightbox.querySelector("#lightbox-title");
   const metaEl = lightbox.querySelector("#lightbox-meta");
@@ -96,18 +98,30 @@
       .join("");
   }
 
-  function openLightbox(index) {
+  function openLightbox(index, origin) {
+    if (closing) return;
+    originEl = origin || originEl;
     lastFocus = document.activeElement;
     renderLightbox(index);
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
+    if (window.PortfolioMotion) window.PortfolioMotion.open(lightbox, originEl);
+    else lightbox.classList.add("is-open");
     closeBtn.focus();
   }
 
   function closeLightbox() {
-    lightbox.hidden = true;
-    document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
+    if (lightbox.hidden || closing) return;
+    closing = true;
+    const finish = () => {
+      lightbox.hidden = true;
+      lightbox.classList.remove("is-open");
+      document.body.style.overflow = "";
+      closing = false;
+      if (lastFocus) lastFocus.focus();
+    };
+    if (window.PortfolioMotion) window.PortfolioMotion.close(lightbox, originEl, finish);
+    else finish();
   }
 
   function step(delta) {
@@ -120,7 +134,7 @@
   gallery.addEventListener("click", (event) => {
     const card = event.target.closest("[data-index]");
     if (!card) return;
-    openLightbox(Number(card.dataset.index));
+    openLightbox(Number(card.dataset.index), card);
   });
 
   closeBtn.addEventListener("click", closeLightbox);
