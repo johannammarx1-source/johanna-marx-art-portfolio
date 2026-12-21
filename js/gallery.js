@@ -21,7 +21,7 @@
     if (artwork.image) {
       return `<img src="${artwork.image}" alt="${artwork.title}">`;
     }
-    return `<div class="placeholder">Image forthcoming</div>`;
+    return `<div class="placeholder" aria-hidden="true"></div>`;
   }
 
   function renderGallery() {
