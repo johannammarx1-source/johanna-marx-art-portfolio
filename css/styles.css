@@ -234,6 +234,15 @@ body[data-page="home"] main {
   margin-bottom: 2rem;
 }
 
+.page-subtitle {
+  margin: -1.15rem 0 2rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 400;
+  text-align: center;
+}
+
 .btn,
 button.btn {
   display: inline-flex;
