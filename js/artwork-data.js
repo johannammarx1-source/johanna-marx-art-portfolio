@@ -9,7 +9,7 @@ window.ARTWORKS = [
     status: "In progress",
     image: "images/fine-art/eighteen-items-still-life.jpg",
     description:
-      "This is a still life I did inspired by the still lifes I saw by Jopie Huisman and Kenne Grégoire in the Jopie Huisman museum in the Netherlands. This still life has 18 items to represent my year of being 18 items. I also made some short videos telling the stories behind some of the items.",
+      "This is a still life I did inspired by the still lifes I saw by Jopie Huisman and Kenne Grégoire in the Jopie Huisman museum in the Netherlands. This still life has 18 items to represent my year of being 18 years old. I also made some short videos telling the stories behind some of the items.",
     stories: [
       {
         title: "Grad Lei",
