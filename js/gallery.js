@@ -17,11 +17,17 @@
   const prevBtn = lightbox.querySelector("[data-lightbox-prev]");
   const nextBtn = lightbox.querySelector("[data-lightbox-next]");
 
-  function mediaMarkup(artwork) {
+  const placeholderShapes = ["portrait", "landscape", "tall", "wide", "portrait", "landscape", "square"];
+
+  function placeholderShape(artwork, indexInYear) {
+    return artwork.shape || placeholderShapes[indexInYear % placeholderShapes.length];
+  }
+
+  function mediaMarkup(artwork, indexInYear) {
     if (artwork.image) {
       return `<img src="${artwork.image}" alt="${artwork.title}">`;
     }
-    return `<div class="placeholder" aria-hidden="true"></div>`;
+    return `<div class="placeholder ${placeholderShape(artwork, indexInYear)}" aria-hidden="true"></div>`;
   }
 
   function renderGallery() {
@@ -29,12 +35,12 @@
       .map((year) => {
         const pieces = artworks.filter((artwork) => artwork.year === year);
         const cards = pieces
-          .map((artwork) => {
+          .map((artwork, indexInYear) => {
             const index = artworks.indexOf(artwork);
             return `
-              <button class="art-card" type="button" data-index="${index}">
+              <button class="art-card" type="button" data-index="${index}" aria-label="${artwork.title}">
                 <div class="art-media reveal">
-                  ${mediaMarkup(artwork)}
+                  ${mediaMarkup(artwork, indexInYear)}
                   <div class="art-overlay">
                     <strong>${artwork.title}</strong>
                     <span>${artwork.media}</span>
@@ -56,7 +62,8 @@
     titleEl.textContent = artwork.title;
     metaEl.textContent = `${artwork.media} · ${artwork.date}`;
     descEl.textContent = artwork.description;
-    figureEl.innerHTML = mediaMarkup(artwork);
+    const yearPieces = artworks.filter((piece) => piece.year === artwork.year);
+    figureEl.innerHTML = mediaMarkup(artwork, yearPieces.indexOf(artwork));
 
     const sketches = artwork.sketches || [];
     sketchesEl.innerHTML = sketches
