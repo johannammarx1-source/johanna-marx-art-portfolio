@@ -23,7 +23,7 @@ Then open `http://127.0.0.1:43127`.
 
 ## Add or replace work
 
-- Fine art pieces live in `js/artwork-data.js`. Each entry can include `id`, `title`, `media`, `date`, `dimensions`, `year`, `image`, `description`, and optional `sketches`. Dimensions use the form `14in x 11in`.
+- Fine art pieces live in `js/artwork-data.js`. Each entry can include `id`, `title`, `media`, `date`, `dimensions`, `year`, `image`, `description`, optional `status`, and optional `sketches`. Dimensions use the form `14in x 11in`. A `status` such as `In progress` appears in the lightbox after the dimensions.
 - Put new images in `images/fine-art/`, `images/murals/`, `images/process/`, or `images/about/` with lowercase hyphenated filenames.
 - Leave `image` empty to keep a labeled placeholder.
 
