@@ -303,6 +303,17 @@ button.btn:hover,
   gap: 2.4rem;
 }
 
+.preview-grid.two .art-media {
+  aspect-ratio: auto;
+  background: transparent;
+}
+
+.preview-grid.two .art-media img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 .art-card,
 .mural-card,
 .process-card {
@@ -492,7 +503,14 @@ body[data-page="fine-art"] .placeholder.tall {
 }
 
 .mural-media {
-  aspect-ratio: 1;
+  aspect-ratio: auto;
+  background: transparent;
+}
+
+.mural-media img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .mural-copy h2 {

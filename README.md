@@ -23,7 +23,7 @@ Then open `http://127.0.0.1:43127`.
 
 ## Add or replace work
 
-- Fine art pieces live in `js/artwork-data.js`. Each entry can include `id`, `title`, `media`, `date`, `year`, `image`, `description`, and optional `sketches`.
+- Fine art pieces live in `js/artwork-data.js`. Each entry can include `id`, `title`, `media`, `date`, `dimensions`, `year`, `image`, `description`, and optional `sketches`. Dimensions use the form `14in x 11in`.
 - Put new images in `images/fine-art/`, `images/murals/`, `images/process/`, or `images/about/` with lowercase hyphenated filenames.
 - Leave `image` empty to keep a labeled placeholder.
 
@@ -32,5 +32,5 @@ Then open `http://127.0.0.1:43127`.
 - Personal contact email
 - Substack URL
 - YouTube links for the painting/storytelling video and the Babadook timelapse
-- Remaining artwork, mural photos, and process thumbnails
+- Remaining artwork photos and process thumbnails
 - Contact form backend. The form is laid out, but it is not connected yet.

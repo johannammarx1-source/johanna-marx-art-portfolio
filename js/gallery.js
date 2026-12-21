@@ -60,7 +60,7 @@
     const artwork = artworks[index];
     currentIndex = index;
     titleEl.textContent = artwork.title;
-    metaEl.textContent = `${artwork.media} · ${artwork.date}`;
+    metaEl.textContent = `${artwork.media} · ${artwork.date} · ${artwork.dimensions || "##in x ##in"}`;
     descEl.textContent = artwork.description;
     const yearPieces = artworks.filter((piece) => piece.year === artwork.year);
     figureEl.innerHTML = mediaMarkup(artwork, yearPieces.indexOf(artwork));
