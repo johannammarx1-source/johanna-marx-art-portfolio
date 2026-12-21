@@ -936,6 +936,43 @@ textarea {
   margin: 0.5rem 0 0.25rem;
 }
 
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+}
+
+.story-card {
+  display: grid;
+  gap: 0.2rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.story-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+.story-card span {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.story-card strong {
+  font-weight: 500;
+  font-size: 0.88rem;
+}
+
+.story-card:hover strong {
+  color: var(--accent);
+}
+
 .sketch-block {
   margin-top: 1.4rem;
 }
@@ -1040,6 +1077,10 @@ textarea {
   .preview-grid.two,
   .process-strip {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .story-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .contact-form .form-row {

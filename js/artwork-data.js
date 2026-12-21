@@ -8,7 +8,40 @@ window.ARTWORKS = [
     year: 2026,
     status: "In progress",
     image: "images/fine-art/eighteen-items-still-life.jpg",
-    description: "Placeholder description. Title, media, date, and notes for this piece will be added here.",
+    description:
+      "This is a still life I did inspired by the still lifes I saw by Jopie Huisman and Kenne Grégoire in the Jopie Huisman museum in the Netherlands. This still life has 18 items to represent my year of being 18 items. I also made some short videos telling the stories behind some of the items.",
+    stories: [
+      {
+        title: "Grad Lei",
+        item: "Item 1",
+        image: "images/fine-art/eighteen-items/grad-lei.jpg",
+        href: "https://www.instagram.com/p/DbCA-mVhLAi/",
+      },
+      {
+        title: "Cat Skull",
+        item: "Item 2",
+        image: "images/fine-art/eighteen-items/cat-skull.jpg",
+        href: "https://www.instagram.com/p/DbJXjGlhMh2/",
+      },
+      {
+        title: "Oski the Bear",
+        item: "Item 3",
+        image: "images/fine-art/eighteen-items/oski-the-bear.jpg",
+        href: "https://www.instagram.com/p/DbWPd9WhtzK/",
+      },
+      {
+        title: "Madrid Cap",
+        item: "Item 4",
+        image: "images/fine-art/eighteen-items/madrid-cap.jpg",
+        href: "https://www.instagram.com/p/Dcq5GXEheLz/",
+      },
+      {
+        title: "License Plate",
+        item: "Item 5",
+        image: "images/fine-art/eighteen-items/license-plate.jpg",
+        href: "https://www.instagram.com/p/DfoS4EQBT0r/",
+      },
+    ],
   },
   {
     id: "lady",

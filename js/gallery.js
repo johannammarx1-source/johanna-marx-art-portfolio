@@ -13,6 +13,7 @@
   const descEl = lightbox.querySelector("#lightbox-description");
   const figureEl = lightbox.querySelector("#lightbox-figure");
   const sketchesEl = lightbox.querySelector("#lightbox-sketches");
+  const storiesEl = lightbox.querySelector("#lightbox-stories");
   const closeBtn = lightbox.querySelector(".lightbox-close");
   const prevBtn = lightbox.querySelector("[data-lightbox-prev]");
   const nextBtn = lightbox.querySelector("[data-lightbox-next]");
@@ -66,6 +67,21 @@
     descEl.textContent = artwork.description;
     const yearPieces = artworks.filter((piece) => piece.year === artwork.year);
     figureEl.innerHTML = mediaMarkup(artwork, yearPieces.indexOf(artwork));
+
+    const stories = artwork.stories || [];
+    storiesEl.innerHTML = stories.length
+      ? `<div class="story-grid">${stories
+          .map(
+            (story) => `
+              <a class="story-card" href="${story.href}" target="_blank" rel="noopener noreferrer">
+                <img src="${story.image}" alt="${story.item}: ${story.title}">
+                <span>${story.item}</span>
+                <strong>${story.title}</strong>
+              </a>
+            `
+          )
+          .join("")}</div>`
+      : "";
 
     const sketches = artwork.sketches || [];
     sketchesEl.innerHTML = sketches

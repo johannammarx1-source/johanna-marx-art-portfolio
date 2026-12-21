@@ -23,7 +23,7 @@ Then open `http://127.0.0.1:43127`.
 
 ## Add or replace work
 
-- Fine art pieces live in `js/artwork-data.js`. Each entry can include `id`, `title`, `media`, `date`, `dimensions`, `year`, `image`, `description`, optional `status`, and optional `sketches`. Dimensions use the form `14in x 11in`. A `status` such as `In progress` appears in the lightbox after the dimensions.
+- Fine art pieces live in `js/artwork-data.js`. Each entry can include `id`, `title`, `media`, `date`, `dimensions`, `year`, `image`, `description`, optional `status`, optional `sketches`, and optional `stories`. A story needs `item`, `title`, `image`, and `href`, and appears in the lightbox as a thumbnail that opens the Instagram reel. Dimensions use the form `14in x 11in`. A `status` such as `In progress` appears in the lightbox after the dimensions.
 - Murals live in `js/mural-data.js`. Each entry can include `id`, `title`, `place`, `date`, `dimensions`, `image`, `description`, and `progress` photos. Dimensions use the form `##in x ##in`. Leave a progress `image` empty to keep a placeholder. Update the matching place, date, dimensions, and description on `murals.html` as well.
 - Put new images in `images/fine-art/`, `images/murals/`, `images/process/`, or `images/about/` with lowercase hyphenated filenames.
 - Leave `image` empty to keep a labeled placeholder.
