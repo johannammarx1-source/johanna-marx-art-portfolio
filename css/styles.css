@@ -651,7 +651,7 @@ button.btn.contact-submit {
 
 .connect-item {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) auto;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.7rem;
   color: var(--ink);
@@ -663,11 +663,19 @@ button.btn.contact-submit {
   color: var(--accent);
 }
 
-.connect-icon,
-.connect-icon svg {
-  display: block;
-  width: 32px;
+.connect-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
   height: 32px;
+}
+
+.connect-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .connect-name {
@@ -708,11 +716,18 @@ button.btn.contact-submit {
 }
 
 .icon-link {
-  width: 40px;
-  height: 40px;
+  width: auto;
+  height: 32px;
   justify-content: center;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border: 0;
+  background: transparent;
+}
+
+.icon-link img {
+  display: block;
+  height: 32px;
+  width: auto;
+  object-fit: contain;
 }
 
 .icon-link:hover,
@@ -1008,13 +1023,12 @@ textarea {
   }
 
   .connect-item {
-    grid-template-columns: 28px minmax(0, 1fr) auto;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
     gap: 0.55rem;
   }
 
-  .connect-icon,
-  .connect-icon svg {
-    width: 28px;
+  .connect-icon {
+    width: 32px;
     height: 28px;
   }
 
