@@ -7,7 +7,7 @@ A static artist portfolio for Johanna Marx. The site is plain HTML, CSS, and van
 - `index.html` — home, with a featured artwork, Fine Art and Murals previews, and three process videos
 - `fine-art.html` — gallery grouped by year, with hover details and a lightbox
 - `murals.html` — mural projects. Click a mural title to open its details and progress photos.
-- `process.html` — process writing and video links
+- `process.html` — process writing and video thumbnails that open the YouTube or Instagram posts
 - `about.html` — bio, portrait, and awards / C.V.
 - `contact.html` — inquiry form connected to Formspree, plus a Connect list of social links
 
@@ -33,6 +33,5 @@ Then open `http://127.0.0.1:43127`.
 - Personal contact email
 - Substack URL
 - Remaining artwork photos
-- Process page video links and captions, once those details are confirmed
 - Mural dimensions, descriptions, and progress photos
 - Personal contact email. The form sends through Formspree. Confirm the first Formspree message in the inbox tied to that form if Formspree asks.
