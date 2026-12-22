@@ -1026,6 +1026,30 @@ textarea {
   margin-bottom: 0.85rem;
 }
 
+.lightbox-poem {
+  margin-top: 1.15rem;
+}
+
+.lightbox-poem h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 450;
+}
+
+.lightbox-poem p {
+  margin: 0 0 0.9rem;
+}
+
+.poem-dedication,
+.poem-note {
+  color: var(--muted);
+}
+
+.poem-note {
+  margin-bottom: 0;
+  font-size: 0.92rem;
+}
+
 .lightbox-inspiration {
   margin-top: 1.1rem;
 }

@@ -136,13 +136,47 @@ window.ARTWORKS = [
   },
   {
     id: "man-and-child",
-    title: "Man and Child",
-    media: "Media forthcoming",
-    date: "2025",
-    dimensions: "##in x ##in",
+    title: "Tears in Tea Cups",
+    media: "ink",
+    date: "March 2025",
+    dimensions: "6in x 4in",
     year: 2025,
     image: "images/fine-art/man-and-child.jpg",
-    description: "Placeholder description. Title, media, date, and notes for this piece will be added here.",
+    description:
+      "This piece was printed in Temecula Valley High School’s The Cave magazine in the 28th edition in 2025. It was printed in a spread alongside my poem of the same name. Here is my published poem below:",
+    italics: ["The Cave"],
+    poem: {
+      title: "Tears in Teacups",
+      dedication:
+        "This poem is dedicated to my Opa (Grandpa), Frederik\nJohannes Marx (1932 - 2024).",
+      stanzas: [
+        [
+          "I put on eyeliner and mascara as a promise,",
+          "a pointless promise to stop crying today.",
+          "But then I see the photograph of you and me.",
+          "Your wrinkly warm hand and my baby one,",
+          "daintily holding up tea cups with imaginary tea.",
+        ],
+        [
+          "Yesterday’s smiles feel unbearably heavy today.",
+          "The tears crawl down my face,",
+          "carving their way into cups brimming",
+          "with saltwater of the ocean that for years kept us apart.",
+          "Sour stains on my tongue— death, forever we part.",
+          "Here I am, drinking tears in tea cups,",
+          "with an imaginary you.",
+        ],
+        [
+          "And with every day that passes,",
+          "this burning drink becomes less palatable.",
+          "Boiling down, distilling, concentrating",
+          "into salt, seasoning and enriching everything.",
+          "I taste the flavors of life more acutely",
+          "because I was loved by you.",
+        ],
+      ],
+      note: "*page 58 of The Cave, 28th edition",
+    },
   },
   {
     id: "alien",

@@ -13,6 +13,7 @@
   const titleEl = lightbox.querySelector("#lightbox-title");
   const metaEl = lightbox.querySelector("#lightbox-meta");
   const descEl = lightbox.querySelector("#lightbox-description");
+  const poemEl = lightbox.querySelector("#lightbox-poem");
   const inspirationEl = lightbox.querySelector("#lightbox-inspiration");
   const inspirationTextEl = lightbox.querySelector("#lightbox-inspiration-text");
   const figureEl = lightbox.querySelector("#lightbox-figure");
@@ -61,6 +62,46 @@
       .join("");
   }
 
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function setTextWithItalics(element, text, italics) {
+    const phrases = italics || [];
+    if (!phrases.length) {
+      element.textContent = text;
+      return;
+    }
+    let html = escapeHtml(text);
+    phrases.forEach((phrase) => {
+      const safe = escapeHtml(phrase);
+      html = html.replaceAll(safe, `<em>${safe}</em>`);
+    });
+    element.innerHTML = html;
+  }
+
+  function renderPoem(poem) {
+    if (!poem) {
+      poemEl.hidden = true;
+      poemEl.innerHTML = "";
+      return;
+    }
+    const stanzas = (poem.stanzas || [])
+      .map((lines) => `<p>${lines.map((line) => escapeHtml(line)).join("<br>")}</p>`)
+      .join("");
+    poemEl.innerHTML = `
+      <h3>${escapeHtml(poem.title)}</h3>
+      <p class="poem-dedication"><em>${escapeHtml(poem.dedication).replaceAll("\n", "<br>")}</em></p>
+      ${stanzas}
+      <p class="poem-note">${escapeHtml(poem.note).replaceAll("The Cave", "<em>The Cave</em>")}</p>
+    `;
+    poemEl.hidden = false;
+  }
+
   function renderLightbox(index) {
     const artwork = artworks[index];
     currentIndex = index;
@@ -68,7 +109,8 @@
     const meta = [artwork.media, artwork.date, artwork.dimensions || "##in x ##in"];
     if (artwork.status) meta.push(artwork.status);
     metaEl.textContent = meta.join(" · ");
-    descEl.textContent = artwork.description;
+    setTextWithItalics(descEl, artwork.description, artwork.italics);
+    renderPoem(artwork.poem);
     if (artwork.inspiration) {
       inspirationTextEl.textContent = artwork.inspiration;
       inspirationEl.hidden = false;
