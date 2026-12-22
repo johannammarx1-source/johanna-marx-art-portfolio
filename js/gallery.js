@@ -13,6 +13,8 @@
   const titleEl = lightbox.querySelector("#lightbox-title");
   const metaEl = lightbox.querySelector("#lightbox-meta");
   const descEl = lightbox.querySelector("#lightbox-description");
+  const inspirationEl = lightbox.querySelector("#lightbox-inspiration");
+  const inspirationTextEl = lightbox.querySelector("#lightbox-inspiration-text");
   const figureEl = lightbox.querySelector("#lightbox-figure");
   const sketchesEl = lightbox.querySelector("#lightbox-sketches");
   const storiesEl = lightbox.querySelector("#lightbox-stories");
@@ -67,6 +69,13 @@
     if (artwork.status) meta.push(artwork.status);
     metaEl.textContent = meta.join(" · ");
     descEl.textContent = artwork.description;
+    if (artwork.inspiration) {
+      inspirationTextEl.textContent = artwork.inspiration;
+      inspirationEl.hidden = false;
+    } else {
+      inspirationTextEl.textContent = "";
+      inspirationEl.hidden = true;
+    }
     const yearPieces = artworks.filter((piece) => piece.year === artwork.year);
     figureEl.innerHTML = mediaMarkup(artwork, yearPieces.indexOf(artwork));
 

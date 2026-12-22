@@ -117,13 +117,22 @@ window.ARTWORKS = [
   },
   {
     id: "split-face",
-    title: "Split Face",
-    media: "Media forthcoming",
-    date: "2025",
-    dimensions: "##in x ##in",
+    title: "The Cosmetic Procedure",
+    media: "acrylic on canvas",
+    date: "November 2025",
+    dimensions: "20in x 16in",
     year: 2025,
     image: "images/fine-art/split-face.jpg",
-    description: "Placeholder description. Title, media, date, and notes for this piece will be added here.",
+    description:
+      "I reflected on how humans rely on facades such as cosmetic surgery, makeup, and jewelry to pretend they are not aging. In this piece, I juxtapose the warmth of skin and the feelings these things bring us with the sickly, yellowish-tint of the inescapable dead skull beneath.",
+    inspiration:
+      "I drew inspiration from this photograph by Paul McCarthy (b. 1945) that I saw in the LACMA in October 2025. (It was part of a series of photographs of masks he took in 1994.)",
+    sketches: [
+      {
+        image: "images/fine-art/cosmetic-procedure-mccarthy.jpg",
+        caption: "Paul McCarthy, mask photograph, 1994, seen at LACMA",
+      },
+    ],
   },
   {
     id: "man-and-child",

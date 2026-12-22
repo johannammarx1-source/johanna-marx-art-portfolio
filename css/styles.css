@@ -1026,6 +1026,20 @@ textarea {
   margin-bottom: 0.85rem;
 }
 
+.lightbox-inspiration {
+  margin-top: 1.1rem;
+}
+
+.lightbox-inspiration h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 450;
+}
+
+.lightbox-inspiration p {
+  margin: 0;
+}
+
 .lightbox-navs {
   display: flex;
   justify-content: space-between;
