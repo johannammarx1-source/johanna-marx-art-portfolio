@@ -97,13 +97,30 @@ window.ARTWORKS = [
   },
   {
     id: "fish-in-bag",
-    title: "Fish in a Bag",
-    media: "Media forthcoming",
-    date: "2025",
-    dimensions: "##in x ##in",
+    title: "Catch of the Day",
+    media: "graphite on bristol board",
+    date: "October 2025",
+    dimensions: "14in x 11in",
     year: 2025,
     image: "images/fine-art/fish-in-bag.jpg",
-    description: "Placeholder description. Title, media, date, and notes for this piece will be added here.",
+    description: [
+      "The concept for this idea came to me in a striking nightmare about a shrunken human head in a plastic bag. I immediately sketched the idea upon waking. After drawing the idea weeks later, the “finished” drawing of a head in a bag felt… incomplete. I tinkered with AI prompt engineering to come up with a concept for the background and settled upon a fish market like the Asian stores I had gone to with my mom growing up.",
+      "If you want to find out more about my process with this piece, you can watch the following YouTube videos I’ve made discussing it:",
+    ],
+    videos: [
+      {
+        text: "An essay I wrote about my process of going from a dream to prompt engineering for this piece; this essay got me accepted into UC Berkeley, where I go to university.",
+        button: "Watch the Berkeley essay",
+        href: "https://youtu.be/1jcIlHkzS1s?si=1uK3uIT_x7FV0cpk&t=229",
+        image: "images/fine-art/catch-of-the-day-berkeley-essay.jpg",
+      },
+      {
+        text: "A video describing my process of meditating / dream journaling and then using AI for idea iteration; part of my application for UCSD’s Interdisciplinary Computing and the Arts Major (ICAM), which I was accepted for too.",
+        button: "Watch the ICAM video",
+        href: "https://youtu.be/MzI81SMF_NE?si=u4kXRJ8G4duJb7vb",
+        image: "images/fine-art/catch-of-the-day-icam.jpg",
+      },
+    ],
   },
   {
     id: "sushi-fish",

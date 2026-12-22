@@ -13,6 +13,7 @@
   const titleEl = lightbox.querySelector("#lightbox-title");
   const metaEl = lightbox.querySelector("#lightbox-meta");
   const descEl = lightbox.querySelector("#lightbox-description");
+  const videosEl = lightbox.querySelector("#lightbox-videos");
   const poemEl = lightbox.querySelector("#lightbox-poem");
   const inspirationEl = lightbox.querySelector("#lightbox-inspiration");
   const inspirationTextEl = lightbox.querySelector("#lightbox-inspiration-text");
@@ -72,16 +73,41 @@
 
   function setTextWithItalics(element, text, italics) {
     const phrases = italics || [];
-    if (!phrases.length) {
-      element.textContent = text;
+    const paragraphs = Array.isArray(text) ? text : [text];
+    element.innerHTML = paragraphs
+      .map((paragraph) => {
+        let html = escapeHtml(paragraph);
+        phrases.forEach((phrase) => {
+          const safe = escapeHtml(phrase);
+          html = html.replaceAll(safe, `<em>${safe}</em>`);
+        });
+        return `<p>${html}</p>`;
+      })
+      .join("");
+  }
+
+  function renderVideos(videos) {
+    if (!videos || !videos.length) {
+      videosEl.hidden = true;
+      videosEl.innerHTML = "";
       return;
     }
-    let html = escapeHtml(text);
-    phrases.forEach((phrase) => {
-      const safe = escapeHtml(phrase);
-      html = html.replaceAll(safe, `<em>${safe}</em>`);
-    });
-    element.innerHTML = html;
+    videosEl.innerHTML = videos
+      .map(
+        (video) => `
+          <article class="process-video">
+            <a class="process-video-thumb" href="${escapeHtml(video.href)}" target="_blank" rel="noopener noreferrer">
+              <img src="${escapeHtml(video.image)}" alt="">
+            </a>
+            <div class="process-video-copy">
+              <p>${escapeHtml(video.text)}</p>
+              <a class="btn process-video-btn" href="${escapeHtml(video.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(video.button)}</a>
+            </div>
+          </article>
+        `
+      )
+      .join("");
+    videosEl.hidden = false;
   }
 
   function renderPoem(poem) {
@@ -110,6 +136,7 @@
     if (artwork.status) meta.push(artwork.status);
     metaEl.textContent = meta.join(" · ");
     setTextWithItalics(descEl, artwork.description, artwork.italics);
+    renderVideos(artwork.videos);
     renderPoem(artwork.poem);
     if (artwork.inspiration) {
       inspirationTextEl.textContent = artwork.inspiration;

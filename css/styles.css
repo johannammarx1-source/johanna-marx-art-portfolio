@@ -1026,6 +1026,70 @@ textarea {
   margin-bottom: 0.85rem;
 }
 
+#lightbox-description p {
+  margin: 0 0 0.85rem;
+}
+
+#lightbox-description p:last-child {
+  margin-bottom: 0;
+}
+
+.lightbox-videos {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+}
+
+.process-video {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.7rem;
+  background: var(--surface);
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+
+.process-video:hover,
+.process-video:focus-within {
+  transform: translateY(-2px);
+  background: #e7e2d8;
+}
+
+.process-video-thumb {
+  display: block;
+  overflow: hidden;
+}
+
+.process-video-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+
+.process-video:hover .process-video-thumb img,
+.process-video:focus-within .process-video-thumb img {
+  transform: scale(1.04);
+}
+
+.process-video-copy p {
+  margin: 0 0 0.7rem;
+  font-size: 0.94rem;
+}
+
+.process-video-btn {
+  min-height: 36px;
+  transition: background-color 220ms ease, transform 220ms ease;
+}
+
+.process-video-btn:hover,
+.process-video-btn:focus-visible {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
 .lightbox-poem {
   margin-top: 1.15rem;
 }
@@ -1221,6 +1285,10 @@ textarea {
     grid-template-columns: 1fr 1fr;
   }
 
+  .process-video {
+    grid-template-columns: 1fr;
+  }
+
   .story-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1322,8 +1390,20 @@ textarea {
   .lightbox-backdrop,
   .lightbox-dialog,
   .mural-progress-item,
-  .home-sections .section.await-inview {
+  .home-sections .section.await-inview,
+  .process-video,
+  .process-video-thumb img,
+  .process-video-btn {
     transition: none;
+  }
+
+  .process-video:hover,
+  .process-video:focus-within,
+  .process-video:hover .process-video-thumb img,
+  .process-video:focus-within .process-video-thumb img,
+  .process-video-btn:hover,
+  .process-video-btn:focus-visible {
+    transform: none;
   }
 
   .page-title,
