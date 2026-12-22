@@ -13,6 +13,7 @@
   const titleEl = lightbox.querySelector("#lightbox-title");
   const metaEl = lightbox.querySelector("#lightbox-meta");
   const descEl = lightbox.querySelector("#lightbox-description");
+  const awardEl = lightbox.querySelector("#lightbox-award");
   const excerptEl = lightbox.querySelector("#lightbox-excerpt");
   const storyEl = lightbox.querySelector("#lightbox-story");
   const relatedEl = lightbox.querySelector("#lightbox-related");
@@ -102,6 +103,32 @@
       html = html.replace(new RegExp(`\\b${safe}\\b`, "g"), `<em>${phrase}</em>`);
     });
     return html;
+  }
+
+  function renderAward(award) {
+    if (!award || !awardEl) {
+      if (awardEl) {
+        awardEl.hidden = true;
+        awardEl.innerHTML = "";
+      }
+      return;
+    }
+    awardEl.innerHTML = `
+      <figure class="photo-print award-photo">
+        <img src="${escapeHtml(award.image)}" alt="${escapeHtml(award.alt || "")}">
+        <figcaption>${escapeHtml(award.caption || "")}</figcaption>
+      </figure>
+      <a class="award-link" href="${escapeHtml(award.href)}" target="_blank" rel="noopener noreferrer">
+        <span class="award-seal" aria-hidden="true">1st</span>
+        <span class="award-copy">
+          <span class="award-kicker">${escapeHtml(award.kicker || "")}</span>
+          <strong>${escapeHtml(award.title || "")}</strong>
+          <span>${escapeHtml(award.text || "")}</span>
+          <span class="btn award-btn">${escapeHtml(award.button || "View the event")}</span>
+        </span>
+      </a>
+    `;
+    awardEl.hidden = false;
   }
 
   function renderExcerpt(excerpt) {
@@ -445,6 +472,7 @@
     descEl.hidden = !hasDescription;
     if (hasDescription) setTextWithItalics(descEl, artwork.description, artwork.italics);
     else descEl.innerHTML = "";
+    renderAward(artwork.award);
     renderExcerpt(artwork.excerpt);
     renderStoryLink(artwork.storyLink);
     renderRelated(artwork);
