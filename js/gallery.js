@@ -21,7 +21,10 @@
   const sketchesEl = lightbox.querySelector("#lightbox-sketches");
   const storiesEl = lightbox.querySelector("#lightbox-stories");
   const processEl = lightbox.querySelector("#lightbox-process");
+  const scrollCue = lightbox.querySelector(".lightbox-scroll-cue");
+  const dialogEl = lightbox.querySelector(".lightbox-dialog");
   let processScroll = null;
+  let videoObserver = null;
   const closeBtn = lightbox.querySelector(".lightbox-close");
   const prevBtn = lightbox.querySelector("[data-lightbox-prev]");
   const nextBtn = lightbox.querySelector("[data-lightbox-next]");
@@ -130,95 +133,149 @@
     poemEl.hidden = false;
   }
 
-  function renderProcess(steps) {
-    if (processScroll) {
-      processScroll.dialog.removeEventListener("scroll", processScroll.update);
-      processScroll = null;
-    }
-    if (!steps || !steps.length) {
-      processEl.innerHTML = "";
-      return;
-    }
+  function photoCard(photo, index) {
+    const tilt = index % 2 === 0 ? -4 : 3;
+    return `
+      <figure class="frog-stack-card" data-stage="${escapeHtml(photo.stage || photo.caption || "")}" style="--tilt:${tilt}; --order:${index}; --peel:0">
+        <img src="${escapeHtml(photo.image)}" alt="${escapeHtml(photo.caption || "")}">
+        <figcaption>${escapeHtml(photo.caption || "")}</figcaption>
+      </figure>
+    `;
+  }
 
-    const stack = steps.slice(0, 3);
-    const rest = steps.slice(3);
-    processEl.innerHTML = `
-      <section class="frog-process">
-        <p class="frog-process-kicker">How it came together</p>
-        <p class="frog-stage" id="frog-stage">${escapeHtml(stack[0].stage)}</p>
-        <div class="frog-stack">
+  function photoStackMarkup(photos, label) {
+    if (!photos.length) return "";
+    if (photos.length === 1) {
+      const photo = photos[0];
+      return `
+        <figure class="photo-single">
+          <img src="${escapeHtml(photo.image)}" alt="${escapeHtml(photo.caption || "")}">
+          <figcaption>${escapeHtml(photo.caption || "")}</figcaption>
+        </figure>
+      `;
+    }
+    return `
+      <section class="photo-stack-block">
+        ${label ? `<p class="frog-process-kicker">${escapeHtml(label)}</p>` : ""}
+        <p class="frog-stage">${escapeHtml(photos[0].stage || photos[0].caption || "")}</p>
+        <div class="frog-stack" style="--stack-count:${photos.length}">
           <div class="frog-stack-sticky">
-            ${stack
-              .map(
-                (step, index) => `
-                  <figure class="frog-stack-card" data-stage="${escapeHtml(step.stage)}" style="--tilt:${index === 0 ? -5 : index === 1 ? 4 : -2}; --order:${index}">
-                    <img src="${escapeHtml(step.image)}" alt="${escapeHtml(step.caption)}">
-                    <figcaption>${escapeHtml(step.caption)}</figcaption>
-                  </figure>
-                `
-              )
-              .join("")}
+            ${photos.map((photo, index) => photoCard(photo, index)).join("")}
           </div>
         </div>
-        ${rest
-          .map((step, index) => {
-            const media =
-              step.type === "video"
-                ? `<video controls playsinline preload="metadata" poster="${escapeHtml(step.poster)}">
-                     <source src="${escapeHtml(step.video)}" type="video/mp4">
-                   </video>`
-                : `<img src="${escapeHtml(step.image)}" alt="${escapeHtml(step.caption)}">`;
-            return `
-              <figure class="frog-step${index === 3 ? " frog-step-overlap" : ""}" data-stage="${escapeHtml(step.stage)}">
-                ${media}
-                <figcaption>${escapeHtml(step.caption)}</figcaption>
-              </figure>
-            `;
+      </section>
+    `;
+  }
+
+  function groupProcess(steps) {
+    const groups = [];
+    steps.forEach((step) => {
+      if (step.type === "video") {
+        groups.push({ type: "video", step });
+        return;
+      }
+      const last = groups[groups.length - 1];
+      if (last && last.type === "photos") last.photos.push(step);
+      else groups.push({ type: "photos", photos: [step] });
+    });
+    return groups;
+  }
+
+  function renderProcess(steps) {
+    if (!steps || !steps.length) return "";
+    return `
+      <section class="frog-process">
+        ${groupProcess(steps)
+          .map((group, index) => {
+            if (group.type === "video") {
+              const step = group.step;
+              return `
+                <figure class="frog-step" data-stage="${escapeHtml(step.stage || step.caption || "")}">
+                  <video muted playsinline loop preload="metadata" poster="${escapeHtml(step.poster)}">
+                    <source src="${escapeHtml(step.video)}" type="video/mp4">
+                  </video>
+                  <figcaption>${escapeHtml(step.caption || "")}</figcaption>
+                </figure>
+              `;
+            }
+            return photoStackMarkup(group.photos, index === 0 ? "How it came together" : "");
           })
           .join("")}
       </section>
     `;
+  }
 
+  function bindLightboxMotion() {
     const dialog = lightbox.querySelector(".lightbox-dialog");
-    const stackEl = processEl.querySelector(".frog-stack");
-    const cards = [...processEl.querySelectorAll(".frog-stack-card")];
-    const stageEl = processEl.querySelector("#frog-stage");
+    if (processScroll) {
+      processScroll.dialog.removeEventListener("scroll", processScroll.update);
+      if (processScroll.observer) processScroll.observer.disconnect();
+      processScroll = null;
+    }
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const updateStacks = () => {
+      if (lightbox.hidden || dialog.clientHeight < 40) return;
+      const dialogRect = dialog.getBoundingClientRect();
+      lightbox.querySelectorAll(".frog-stack").forEach((stackEl) => {
+        const cards = [...stackEl.querySelectorAll(".frog-stack-card")];
+        const stageEl = stackEl.parentElement.querySelector(".frog-stage");
+        const rect = stackEl.getBoundingClientRect();
+        if (rect.top > dialogRect.bottom - 24) {
+          cards.forEach((card) => card.style.setProperty("--peel", "0"));
+          return;
+        }
+        const travel = Math.max(stackEl.offsetHeight - dialog.clientHeight * 0.45, 1);
+        const progress = Math.min(1, Math.max(0, (dialogRect.top + 28 - rect.top) / travel));
+        cards.forEach((card, index) => {
+          const peel = reduced ? 0 : Math.min(1, Math.max(0, progress * cards.length - index));
+          card.style.setProperty("--peel", peel.toFixed(3));
+        });
+        const active = Math.min(cards.length - 1, Math.max(0, Math.floor(progress * cards.length)));
+        if (stageEl && cards[active] && rect.top < dialogRect.bottom - 80) {
+          stageEl.textContent = cards[Math.min(cards.length - 1, Math.floor(progress * cards.length))].dataset.stage;
+        }
+      });
+    };
+
+    const updateHint = () => {
+      const hint = scrollCue;
+      if (!hint) return;
+      const remaining = dialog.scrollHeight - dialog.clientHeight - dialog.scrollTop;
+      const canScroll = dialog.scrollHeight > dialog.clientHeight + 12;
+      hint.hidden = !canScroll || remaining <= 16;
+    };
 
     const update = () => {
-      if (!stackEl) return;
-      const rect = stackEl.getBoundingClientRect();
-      const dialogRect = dialog.getBoundingClientRect();
-      const travel = Math.max(stackEl.offsetHeight - dialog.clientHeight * 0.55, 1);
-      const progress = Math.min(1, Math.max(0, (dialogRect.top + 36 - rect.top) / travel));
-      cards.forEach((card, index) => {
-        const peel = reduced ? 0 : Math.min(1, Math.max(0, progress * cards.length - index));
-        card.style.setProperty("--peel", peel.toFixed(3));
-      });
-      const active = Math.min(cards.length - 1, Math.floor(progress * cards.length));
-      if (stageEl && cards[active]) stageEl.textContent = cards[active].dataset.stage;
+      updateStacks();
+      updateHint();
     };
 
     dialog.addEventListener("scroll", update, { passive: true });
-    processScroll = { dialog, update };
-    update();
 
-    if (!reduced && "IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
+    let observer = null;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-visible");
-            if (stageEl) stageEl.textContent = entry.target.dataset.stage;
-            observer.unobserve(entry.target);
+            const video = entry.target;
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+              video.muted = true;
+              const play = video.play();
+              if (play) play.catch(() => {});
+            } else {
+              video.pause();
+            }
           });
         },
-        { root: dialog, threshold: 0.35 }
+        { root: dialog, threshold: [0, 0.45, 0.7] }
       );
-      processEl.querySelectorAll(".frog-step").forEach((step) => observer.observe(step));
-    } else {
-      processEl.querySelectorAll(".frog-step").forEach((step) => step.classList.add("is-visible"));
+      lightbox.querySelectorAll(".frog-step video").forEach((video) => observer.observe(video));
+      lightbox.querySelectorAll(".frog-step").forEach((step) => step.classList.add("is-visible"));
     }
+
+    processScroll = { dialog, update, observer };
+    requestAnimationFrame(update);
   }
 
   function renderLightbox(index) {
@@ -261,19 +318,11 @@
           .join("")}</div>`
       : "";
 
-    renderProcess(artwork.process);
+    processEl.innerHTML = renderProcess(artwork.process);
 
     const sketches = artwork.sketches || [];
-    sketchesEl.innerHTML = sketches
-      .map(
-        (sketch) => `
-          <figure class="sketch-block">
-            <img src="${sketch.image}" alt="${sketch.caption}">
-            <figcaption>${sketch.caption}</figcaption>
-          </figure>
-        `
-      )
-      .join("");
+    sketchesEl.innerHTML = photoStackMarkup(sketches, sketches.length > 1 ? "Process" : "");
+    bindLightboxMotion();
   }
 
   function openLightbox(index, origin) {
@@ -282,7 +331,12 @@
     lastFocus = document.activeElement;
     renderLightbox(index);
     lightbox.hidden = false;
+    const dialog = lightbox.querySelector(".lightbox-dialog");
+    dialog.scrollTop = 0;
     document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      if (processScroll) processScroll.update();
+    });
     if (window.PortfolioMotion) window.PortfolioMotion.open(lightbox, originEl);
     else lightbox.classList.add("is-open");
     closeBtn.focus();
@@ -291,6 +345,7 @@
   function closeLightbox() {
     if (lightbox.hidden || closing) return;
     closing = true;
+    lightbox.querySelectorAll("video").forEach((video) => video.pause());
     const finish = () => {
       lightbox.hidden = true;
       lightbox.classList.remove("is-open");
@@ -305,6 +360,10 @@
   function step(delta) {
     const next = (currentIndex + delta + artworks.length) % artworks.length;
     renderLightbox(next);
+    dialogEl.scrollTop = 0;
+    requestAnimationFrame(() => {
+      if (processScroll) processScroll.update();
+    });
   }
 
   renderGallery();
@@ -314,6 +373,12 @@
     if (!card) return;
     openLightbox(Number(card.dataset.index), card);
   });
+
+  if (scrollCue) {
+    scrollCue.addEventListener("click", () => {
+      dialogEl.scrollBy({ top: dialogEl.clientHeight * 0.72, behavior: "smooth" });
+    });
+  }
 
   closeBtn.addEventListener("click", closeLightbox);
   prevBtn.addEventListener("click", () => step(-1));

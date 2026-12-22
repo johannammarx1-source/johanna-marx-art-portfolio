@@ -1195,8 +1195,64 @@ textarea {
   text-transform: uppercase;
 }
 
+.lightbox-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.1rem;
+  z-index: 4;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(247, 244, 238, 0.94);
+  box-shadow: 0 6px 18px rgba(28, 28, 27, 0.18);
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.lightbox-scroll-cue[hidden] {
+  display: none;
+}
+
+.lightbox-scroll-cue span {
+  display: block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin: 0.7rem auto 0;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: rotate(45deg);
+  animation: scroll-hint 1.4s ease-in-out infinite;
+}
+
+@keyframes scroll-hint {
+  0%,
+  100% { transform: rotate(45deg) translate(0, 0); }
+  50% { transform: rotate(45deg) translate(3px, 3px); }
+}
+
+.photo-stack-block,
+.photo-single {
+  margin-top: 1.5rem;
+}
+
+.photo-single img {
+  display: block;
+  width: 100%;
+  background: var(--surface);
+}
+
+.photo-single figcaption {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.92rem;
+}
+
 .frog-stack {
-  height: 165vh;
+  height: calc(78vh + (var(--stack-count, 3) * 22vh));
 }
 
 .frog-stack-sticky {
@@ -1213,7 +1269,7 @@ textarea {
   padding: 0.55rem 0.55rem 0.4rem;
   box-shadow: 0 10px 28px rgba(28, 28, 27, 0.16);
   transform: rotate(calc(var(--tilt) * 1deg)) translateY(calc(var(--peel, 0) * -115%)) rotate(calc(var(--peel, 0) * 8deg));
-  z-index: calc(3 - var(--order));
+  z-index: calc(20 - var(--order));
 }
 
 .frog-stack-card img {
@@ -1467,31 +1523,12 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .frog-stack {
-    height: auto;
-  }
-
   .frog-stack-sticky {
-    position: static;
-    height: auto;
-    display: grid;
-    gap: 1rem;
+    height: min(54vh, 420px);
   }
 
-  .frog-stack-card {
-    position: relative;
-    inset: auto;
-    transform: rotate(calc(var(--tilt) * 0.4deg));
-  }
-
-  .frog-stack-card img {
-    height: auto;
-    max-height: 420px;
-  }
-
-  .frog-step-overlap {
-    width: 88%;
-    margin-top: -1.2rem;
+  .lightbox-scroll-cue {
+    bottom: 0.7rem;
   }
 }
 
@@ -1514,8 +1551,10 @@ textarea {
   .process-video,
   .process-video-thumb img,
   .process-video-btn,
-  .frog-step {
+  .frog-step,
+  .lightbox-scroll-cue span {
     transition: none;
+    animation: none;
   }
 
   .frog-stack {
