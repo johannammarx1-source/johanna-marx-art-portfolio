@@ -163,6 +163,7 @@
             ${photos.map((photo, index) => photoCard(photo, index)).join("")}
           </div>
         </div>
+        <div class="frog-stack-end" aria-hidden="true"></div>
       </section>
     `;
   }
@@ -225,15 +226,20 @@
           cards.forEach((card) => card.style.setProperty("--peel", "0"));
           return;
         }
-        const travel = Math.max(stackEl.offsetHeight - dialog.clientHeight * 0.45, 1);
-        const progress = Math.min(1, Math.max(0, (dialogRect.top + 28 - rect.top) / travel));
+        const sticky = stackEl.querySelector(".frog-stack-sticky");
+        const scrolled = dialogRect.top + 28 - rect.top;
+        const release = dialogRect.top + 38 + (sticky ? sticky.offsetHeight : 0);
+        const remaining = rect.bottom - release;
+        const travel = Math.max(scrolled + remaining - 56, 1);
+        const progress = Math.min(1, Math.max(0, scrolled / travel));
+        const peelSteps = Math.max(cards.length - 1, 1);
         cards.forEach((card, index) => {
-          const peel = reduced ? 0 : Math.min(1, Math.max(0, progress * cards.length - index));
+          const peel = reduced ? 0 : Math.min(1, Math.max(0, progress * peelSteps - index));
           card.style.setProperty("--peel", peel.toFixed(3));
         });
-        const active = Math.min(cards.length - 1, Math.max(0, Math.floor(progress * cards.length)));
+        const active = Math.min(cards.length - 1, Math.max(0, Math.round(progress * peelSteps)));
         if (stageEl && cards[active] && rect.top < dialogRect.bottom - 80) {
-          stageEl.textContent = cards[Math.min(cards.length - 1, Math.floor(progress * cards.length))].dataset.stage;
+          stageEl.textContent = cards[active].dataset.stage;
         }
       });
     };

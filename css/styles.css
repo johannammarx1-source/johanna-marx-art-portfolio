@@ -1268,6 +1268,10 @@ textarea {
   height: calc(78vh + (var(--stack-count, 3) * 22vh));
 }
 
+.frog-stack-end {
+  height: 11rem;
+}
+
 .frog-stack-sticky {
   position: sticky;
   top: 2.4rem;
@@ -1540,6 +1544,10 @@ textarea {
     height: min(54vh, 420px);
   }
 
+  .frog-stack-end {
+    height: 14rem;
+  }
+
   .lightbox-scroll-cue {
     bottom: 0.7rem;
   }
@@ -1572,6 +1580,10 @@ textarea {
 
   .frog-stack {
     height: auto;
+  }
+
+  .frog-stack-end {
+    display: none;
   }
 
   .frog-stack-sticky {
