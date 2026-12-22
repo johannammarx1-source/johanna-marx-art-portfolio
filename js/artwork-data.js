@@ -379,7 +379,7 @@ window.ARTWORKS = [
     title: "17 Items Still Life",
     media: "charcoal",
     date: "June 2025",
-    dimensions: "24in x 18in",
+    dimensions: "18in x 24in",
     year: 2025,
     image: "images/fine-art/still-life.jpg",
     description:
@@ -388,12 +388,25 @@ window.ARTWORKS = [
   {
     id: "creature",
     title: "Creature",
-    media: "Media forthcoming",
-    date: "2025",
-    dimensions: "##in x ##in",
+    media: "acrylic on canvas",
+    date: "December 2025",
+    dimensions: "6in x 6in",
     year: 2025,
     image: "images/fine-art/creature.jpg",
-    description: "Placeholder description. Title, media, date, and notes for this piece will be added here.",
+    description:
+      "This was a quick painting I did on a whim, stream of consciousness style. Later on, I had AI analyze my art style in a YouTube video I made, and it noted that I often paint creatures with big eyes and long, serpentine tongues (see my other paintings, “Froggy Nightmare” and “Neon Xenomorph”). It was startling to see the subconscious pattern emerge, and I hadn’t even noticed it before AI pointed it out to me.",
+    related: {
+      note: "Big eyes and a long tongue, side by side.",
+      ids: ["creature", "frog", "alien"],
+    },
+    videos: [
+      {
+        text: "I asked AI to analyze my art style, and it found this pattern of creatures with big eyes and long tongues.",
+        button: "Watch the video",
+        href: "https://www.youtube.com/watch?v=mLjDgEYhbo8",
+        image: "images/fine-art/creature-art-style-full.jpg",
+      },
+    ],
   },
   {
     id: "red-figure",

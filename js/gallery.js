@@ -13,6 +13,7 @@
   const titleEl = lightbox.querySelector("#lightbox-title");
   const metaEl = lightbox.querySelector("#lightbox-meta");
   const descEl = lightbox.querySelector("#lightbox-description");
+  const relatedEl = lightbox.querySelector("#lightbox-related");
   const museEl = lightbox.querySelector("#lightbox-muse");
   const videosEl = lightbox.querySelector("#lightbox-videos");
   const poemEl = lightbox.querySelector("#lightbox-poem");
@@ -90,6 +91,54 @@
         return `<p>${html}</p>`;
       })
       .join("");
+  }
+
+  function renderRelated(artwork) {
+    const related = artwork.related;
+    if (!related || !relatedEl) {
+      if (relatedEl) {
+        relatedEl.hidden = true;
+        relatedEl.innerHTML = "";
+      }
+      return;
+    }
+    const pieces = (related.ids || [])
+      .map((id) => artworks.find((piece) => piece.id === id))
+      .filter(Boolean);
+    relatedEl.innerHTML = `
+      <p class="related-kicker">${escapeHtml(related.note || "Related paintings")}</p>
+      <div class="related-row">
+        ${pieces
+          .map((piece) => {
+            const index = artworks.indexOf(piece);
+            const current = piece.id === artwork.id;
+            return `
+              <button class="related-card${current ? " is-current" : ""}" type="button" data-related-index="${index}"${current ? ' aria-current="true"' : ""}>
+                <img src="${escapeHtml(piece.image)}" alt="">
+                <span>${escapeHtml(piece.title)}</span>
+              </button>
+            `;
+          })
+          .join("")}
+      </div>
+      <figure class="related-preview" hidden>
+        <img alt="">
+        <figcaption></figcaption>
+      </figure>
+    `;
+    relatedEl.hidden = false;
+  }
+
+  function showRelatedPreview(card) {
+    const preview = relatedEl.querySelector(".related-preview");
+    if (!preview || !card) return;
+    const image = card.querySelector("img");
+    const title = card.querySelector("span");
+    preview.querySelector("img").src = image.src;
+    preview.querySelector("img").alt = title.textContent;
+    preview.querySelector("figcaption").textContent = title.textContent;
+    preview.hidden = false;
+    preview.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
   function renderMuse(artwork) {
@@ -341,6 +390,7 @@
     descEl.hidden = !hasDescription;
     if (hasDescription) setTextWithItalics(descEl, artwork.description, artwork.italics);
     else descEl.innerHTML = "";
+    renderRelated(artwork);
     renderMuse(artwork);
     renderVideos(artwork.videos);
     renderPoem(artwork.poem);
@@ -430,6 +480,28 @@
       dialogEl.scrollBy({ top: dialogEl.clientHeight * 0.72, behavior: "smooth" });
     });
   }
+
+  relatedEl.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-related-index]");
+    if (!card) return;
+    const index = Number(card.dataset.relatedIndex);
+    if (index === currentIndex) return;
+    renderLightbox(index);
+    dialogEl.scrollTop = 0;
+    requestAnimationFrame(() => {
+      if (processScroll) processScroll.update();
+    });
+  });
+
+  relatedEl.addEventListener("pointerover", (event) => {
+    const card = event.target.closest("[data-related-index]");
+    if (card) showRelatedPreview(card);
+  });
+
+  relatedEl.addEventListener("focusin", (event) => {
+    const card = event.target.closest("[data-related-index]");
+    if (card) showRelatedPreview(card);
+  });
 
   closeBtn.addEventListener("click", closeLightbox);
   prevBtn.addEventListener("click", () => step(-1));
