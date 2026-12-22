@@ -13,6 +13,7 @@
   const titleEl = lightbox.querySelector("#lightbox-title");
   const metaEl = lightbox.querySelector("#lightbox-meta");
   const descEl = lightbox.querySelector("#lightbox-description");
+  const museEl = lightbox.querySelector("#lightbox-muse");
   const videosEl = lightbox.querySelector("#lightbox-videos");
   const poemEl = lightbox.querySelector("#lightbox-poem");
   const inspirationEl = lightbox.querySelector("#lightbox-inspiration");
@@ -89,6 +90,29 @@
         return `<p>${html}</p>`;
       })
       .join("");
+  }
+
+  function renderMuse(artwork) {
+    const muse = artwork.muse;
+    if (!muse) {
+      museEl.hidden = true;
+      museEl.innerHTML = "";
+      return;
+    }
+    museEl.innerHTML = `
+      <a class="muse-card" href="${escapeHtml(muse.href)}" target="_blank" rel="noopener noreferrer">
+        <img class="muse-photo" src="${escapeHtml(artwork.image)}" alt="">
+        <span class="muse-copy">
+          <span class="muse-kicker">${escapeHtml(muse.note)}</span>
+          <strong>${escapeHtml(muse.name)}</strong>
+          <span class="muse-handle">
+            <img src="images/icons/instagram.png" alt="">
+            ${escapeHtml(muse.handle)}
+          </span>
+        </span>
+      </a>
+    `;
+    museEl.hidden = false;
   }
 
   function renderVideos(videos) {
@@ -297,6 +321,7 @@
     descEl.hidden = !hasDescription;
     if (hasDescription) setTextWithItalics(descEl, artwork.description, artwork.italics);
     else descEl.innerHTML = "";
+    renderMuse(artwork);
     renderVideos(artwork.videos);
     renderPoem(artwork.poem);
     if (artwork.inspiration) {

@@ -308,7 +308,16 @@ window.ARTWORKS = [
     dimensions: "approx. 8in x 6in",
     year: 2025,
     image: "images/fine-art/cat-on-beam.jpg",
-    description: "",
+    description: [
+      "This painting features one of my muses: my tuxedo cat Smidge! He is missing his tail, which he lost after going missing and miraculously finding his way back home after 3 days of being on his own. He came back missing his tail and having a broken leg. He sure is a lucky cat!",
+      "He's super sweet and charismatic too, which makes him a great painting subject and also an Instagram star!",
+    ],
+    muse: {
+      name: "Smidge",
+      handle: "@tuxedo_cat_smidge",
+      href: "https://www.instagram.com/tuxedo_cat_smidge/",
+      note: "Meet the model",
+    },
   },
   {
     id: "eagle",
