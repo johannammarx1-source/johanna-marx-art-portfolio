@@ -122,8 +122,26 @@
       return;
     }
     videosEl.innerHTML = videos
-      .map(
-        (video) => `
+      .map((video) => {
+        if (video.kind === "instagram") {
+          return `
+            <a class="reel-card" href="${escapeHtml(video.href)}" target="_blank" rel="noopener noreferrer">
+              <span class="reel-thumb">
+                <img src="${escapeHtml(video.image)}" alt="${escapeHtml(video.alt || "")}">
+              </span>
+              <span class="reel-copy">
+                <span class="reel-kicker">
+                  <img src="images/icons/instagram.png" alt="">
+                  Instagram
+                </span>
+                <strong>Drawing process</strong>
+                <span>${escapeHtml(video.text)}</span>
+                <span class="btn reel-btn">${escapeHtml(video.button)}</span>
+              </span>
+            </a>
+          `;
+        }
+        return `
           <article class="process-video">
             <a class="process-video-thumb" href="${escapeHtml(video.href)}" target="_blank" rel="noopener noreferrer">
               <img src="${escapeHtml(video.image)}" alt="">
@@ -133,8 +151,8 @@
               <a class="btn process-video-btn" href="${escapeHtml(video.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(video.button)}</a>
             </div>
           </article>
-        `
-      )
+        `;
+      })
       .join("");
     videosEl.hidden = false;
   }
