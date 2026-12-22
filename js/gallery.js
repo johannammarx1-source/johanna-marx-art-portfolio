@@ -20,6 +20,8 @@
   const figureEl = lightbox.querySelector("#lightbox-figure");
   const sketchesEl = lightbox.querySelector("#lightbox-sketches");
   const storiesEl = lightbox.querySelector("#lightbox-stories");
+  const processEl = lightbox.querySelector("#lightbox-process");
+  let processScroll = null;
   const closeBtn = lightbox.querySelector(".lightbox-close");
   const prevBtn = lightbox.querySelector("[data-lightbox-prev]");
   const nextBtn = lightbox.querySelector("[data-lightbox-next]");
@@ -128,6 +130,97 @@
     poemEl.hidden = false;
   }
 
+  function renderProcess(steps) {
+    if (processScroll) {
+      processScroll.dialog.removeEventListener("scroll", processScroll.update);
+      processScroll = null;
+    }
+    if (!steps || !steps.length) {
+      processEl.innerHTML = "";
+      return;
+    }
+
+    const stack = steps.slice(0, 3);
+    const rest = steps.slice(3);
+    processEl.innerHTML = `
+      <section class="frog-process">
+        <p class="frog-process-kicker">How it came together</p>
+        <p class="frog-stage" id="frog-stage">${escapeHtml(stack[0].stage)}</p>
+        <div class="frog-stack">
+          <div class="frog-stack-sticky">
+            ${stack
+              .map(
+                (step, index) => `
+                  <figure class="frog-stack-card" data-stage="${escapeHtml(step.stage)}" style="--tilt:${index === 0 ? -5 : index === 1 ? 4 : -2}; --order:${index}">
+                    <img src="${escapeHtml(step.image)}" alt="${escapeHtml(step.caption)}">
+                    <figcaption>${escapeHtml(step.caption)}</figcaption>
+                  </figure>
+                `
+              )
+              .join("")}
+          </div>
+        </div>
+        ${rest
+          .map((step, index) => {
+            const media =
+              step.type === "video"
+                ? `<video controls playsinline preload="metadata" poster="${escapeHtml(step.poster)}">
+                     <source src="${escapeHtml(step.video)}" type="video/mp4">
+                   </video>`
+                : `<img src="${escapeHtml(step.image)}" alt="${escapeHtml(step.caption)}">`;
+            return `
+              <figure class="frog-step${index === 3 ? " frog-step-overlap" : ""}" data-stage="${escapeHtml(step.stage)}">
+                ${media}
+                <figcaption>${escapeHtml(step.caption)}</figcaption>
+              </figure>
+            `;
+          })
+          .join("")}
+      </section>
+    `;
+
+    const dialog = lightbox.querySelector(".lightbox-dialog");
+    const stackEl = processEl.querySelector(".frog-stack");
+    const cards = [...processEl.querySelectorAll(".frog-stack-card")];
+    const stageEl = processEl.querySelector("#frog-stage");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const update = () => {
+      if (!stackEl) return;
+      const rect = stackEl.getBoundingClientRect();
+      const dialogRect = dialog.getBoundingClientRect();
+      const travel = Math.max(stackEl.offsetHeight - dialog.clientHeight * 0.55, 1);
+      const progress = Math.min(1, Math.max(0, (dialogRect.top + 36 - rect.top) / travel));
+      cards.forEach((card, index) => {
+        const peel = reduced ? 0 : Math.min(1, Math.max(0, progress * cards.length - index));
+        card.style.setProperty("--peel", peel.toFixed(3));
+      });
+      const active = Math.min(cards.length - 1, Math.floor(progress * cards.length));
+      if (stageEl && cards[active]) stageEl.textContent = cards[active].dataset.stage;
+    };
+
+    dialog.addEventListener("scroll", update, { passive: true });
+    processScroll = { dialog, update };
+    update();
+
+    if (!reduced && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            if (stageEl) stageEl.textContent = entry.target.dataset.stage;
+            observer.unobserve(entry.target);
+          });
+        },
+        { root: dialog, threshold: 0.35 }
+      );
+      processEl.querySelectorAll(".frog-step").forEach((step) => observer.observe(step));
+    } else {
+      processEl.querySelectorAll(".frog-step").forEach((step) => step.classList.add("is-visible"));
+    }
+  }
+
   function renderLightbox(index) {
     const artwork = artworks[index];
     currentIndex = index;
@@ -135,7 +228,12 @@
     const meta = [artwork.media, artwork.date, artwork.dimensions || "##in x ##in"];
     if (artwork.status) meta.push(artwork.status);
     metaEl.textContent = meta.join(" · ");
-    setTextWithItalics(descEl, artwork.description, artwork.italics);
+    const hasDescription = Array.isArray(artwork.description)
+      ? artwork.description.length > 0
+      : Boolean(artwork.description);
+    descEl.hidden = !hasDescription;
+    if (hasDescription) setTextWithItalics(descEl, artwork.description, artwork.italics);
+    else descEl.innerHTML = "";
     renderVideos(artwork.videos);
     renderPoem(artwork.poem);
     if (artwork.inspiration) {
@@ -162,6 +260,8 @@
           )
           .join("")}</div>`
       : "";
+
+    renderProcess(artwork.process);
 
     const sketches = artwork.sketches || [];
     sketchesEl.innerHTML = sketches
