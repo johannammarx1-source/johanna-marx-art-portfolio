@@ -376,13 +376,14 @@ window.ARTWORKS = [
   },
   {
     id: "still-life",
-    title: "Still Life",
-    media: "Media forthcoming",
-    date: "2025",
-    dimensions: "##in x ##in",
+    title: "17 Items Still Life",
+    media: "charcoal",
+    date: "June 2025",
+    dimensions: "24in x 18in",
     year: 2025,
     image: "images/fine-art/still-life.jpg",
-    description: "Placeholder description. Title, media, date, and notes for this piece will be added here.",
+    description:
+      "This charcoal drawing includes 17 items to represent my year of being 17. High school was starting to open up, including a national essay contest that took me to a conference in Washington D.C., marked here by a small D.C. bell. I later made an 18-item still life for the year I turned 18.",
   },
   {
     id: "creature",
