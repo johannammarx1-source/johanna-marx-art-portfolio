@@ -974,7 +974,7 @@ textarea {
   overflow-x: hidden;
   overflow-y: auto;
   background: var(--bg);
-  padding: 1.25rem 1.25rem 1.75rem;
+  padding: 1.25rem 1.25rem 4.2rem;
   opacity: 0;
   transform: translate(var(--lb-x, 0px), var(--lb-y, 14px)) scale(0.94);
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
@@ -1238,17 +1238,30 @@ textarea {
   margin-top: 1.5rem;
 }
 
-.photo-single img {
+.photo-print {
+  width: min(100%, 520px);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.7rem 0.7rem 0.85rem;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(28, 28, 27, 0.16);
+  transform: rotate(-1.4deg);
+}
+
+.photo-single img,
+.photo-print img {
   display: block;
   width: 100%;
   background: var(--surface);
 }
 
-.photo-single figcaption {
-  margin-top: 0.45rem;
+.photo-single figcaption,
+.photo-print figcaption {
+  margin-top: 0.55rem;
   color: var(--muted);
   text-align: center;
   font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 .frog-stack {
@@ -1570,6 +1583,10 @@ textarea {
 
   .frog-stack-card {
     position: static;
+    transform: none;
+  }
+
+  .photo-print {
     transform: none;
   }
 

@@ -194,12 +194,55 @@ window.ARTWORKS = [
     image: "images/fine-art/split-face.jpg",
     description:
       "I reflected on how humans rely on facades such as cosmetic surgery, makeup, and jewelry to pretend they are not aging. In this piece, I juxtapose the warmth of skin and the feelings these things bring us with the sickly, yellowish-tint of the inescapable dead skull beneath.",
-    inspiration:
-      "I drew inspiration from this photograph by Paul McCarthy (b. 1945) that I saw in the LACMA in October 2025. (It was part of a series of photographs of masks he took in 1994.)",
     sketches: [
       {
         image: "images/fine-art/cosmetic-procedure-mccarthy.jpg",
-        caption: "Paul McCarthy, mask photograph, 1994, seen at LACMA",
+        caption:
+          "I drew inspiration from this photograph by Paul McCarthy (b. 1945) that I saw in the LACMA in October 2025. (It was part of a series of photographs of masks he took in 1994.)",
+      },
+    ],
+    process: [
+      {
+        type: "image",
+        stage: "Sketchbook",
+        image: "images/fine-art/cosmetic-procedure/01-sketchbook.jpg",
+        caption: "Sketchbook studies",
+      },
+      {
+        type: "image",
+        stage: "Drawing",
+        image: "images/fine-art/cosmetic-procedure/02-canvas-drawing.jpg",
+        caption: "Pencil drawing on the canvas",
+      },
+      {
+        type: "image",
+        stage: "1 hour",
+        image: "images/fine-art/cosmetic-procedure/03-1-hour.jpg",
+        caption: "1 hour",
+      },
+      {
+        type: "image",
+        stage: "2 hours",
+        image: "images/fine-art/cosmetic-procedure/04-2-hours.jpg",
+        caption: "2 hours",
+      },
+      {
+        type: "image",
+        stage: "3 hours",
+        image: "images/fine-art/cosmetic-procedure/05-3-hours.jpg",
+        caption: "3 hours",
+      },
+      {
+        type: "image",
+        stage: "4 hours",
+        image: "images/fine-art/cosmetic-procedure/06-4-hours.jpg",
+        caption: "4 hours",
+      },
+      {
+        type: "image",
+        stage: "6 hours",
+        image: "images/fine-art/cosmetic-procedure/07-6-hours.jpg",
+        caption: "6 hours",
       },
     ],
   },

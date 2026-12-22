@@ -148,7 +148,7 @@
     if (photos.length === 1) {
       const photo = photos[0];
       return `
-        <figure class="photo-single">
+        <figure class="photo-single photo-print">
           <img src="${escapeHtml(photo.image)}" alt="${escapeHtml(photo.caption || "")}">
           <figcaption>${escapeHtml(photo.caption || "")}</figcaption>
         </figure>
