@@ -337,6 +337,20 @@ window.ARTWORKS = [
     dimensions: "approx. 8in x 12in",
     year: 2025,
     image: "images/fine-art/landscape.jpg",
+    description:
+      "I entered this into the 18th Annual Ralph Love Plein Air Competition. Two of my paintings were on display at the Temecula Valley Museum in September 2025.",
+    videos: [
+      {
+        kind: "instagram",
+        layout: "exhibit",
+        heading: "On display",
+        text: "My two paintings at the Temecula Valley Museum.",
+        button: "Watch the video",
+        href: "https://www.instagram.com/p/DPAc6hBj-gV/",
+        image: "images/fine-art/temecula-museum-display.jpg",
+        alt: "Johanna Marx standing between her two plein air paintings at the Temecula Valley Museum",
+      },
+    ],
   },
   {
     id: "man-in-hat",
@@ -351,6 +365,7 @@ window.ARTWORKS = [
     videos: [
       {
         kind: "instagram",
+        heading: "Drawing process",
         text: "Watch the drawing process, and hear the story in Spanish.",
         button: "Watch on Instagram",
         href: "https://www.instagram.com/p/DUgo-pFksDn/",

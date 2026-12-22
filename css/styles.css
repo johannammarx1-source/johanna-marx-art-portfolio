@@ -1174,6 +1174,7 @@ textarea {
 }
 
 .reel-thumb {
+  position: relative;
   display: block;
   overflow: hidden;
   background: #1c1c1b;
@@ -1235,6 +1236,44 @@ textarea {
 .reel-card:hover .reel-btn,
 .reel-card:focus-visible .reel-btn {
   background: var(--accent);
+}
+
+.reel-card-exhibit {
+  grid-template-columns: 1fr;
+  width: min(100%, 420px);
+  padding: 0.65rem 0.65rem 0.85rem;
+  transform: rotate(-1.1deg);
+}
+
+.reel-card-exhibit .reel-thumb img {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+.reel-card-exhibit .reel-copy {
+  padding: 0.15rem 0.25rem 0;
+}
+
+.reel-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(28, 28, 27, 0.72);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 6px 16px rgba(28, 28, 27, 0.22);
+}
+
+.reel-play::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 16px;
+  border-style: solid;
+  border-width: 10px 0 10px 16px;
+  border-color: transparent transparent transparent #f7f4ee;
 }
 
 .lightbox-poem {
@@ -1607,6 +1646,10 @@ textarea {
     justify-self: start;
   }
 
+  .reel-card-exhibit {
+    width: min(100%, 340px);
+  }
+
   .story-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1739,7 +1782,10 @@ textarea {
   .muse-card:focus-visible,
   .reel-card,
   .reel-card:hover,
-  .reel-card:focus-visible {
+  .reel-card:focus-visible,
+  .reel-card-exhibit,
+  .reel-card-exhibit:hover,
+  .reel-card-exhibit:focus-visible {
     transform: none;
   }
 

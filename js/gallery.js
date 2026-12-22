@@ -124,17 +124,19 @@
     videosEl.innerHTML = videos
       .map((video) => {
         if (video.kind === "instagram") {
+          const exhibit = video.layout === "exhibit";
           return `
-            <a class="reel-card" href="${escapeHtml(video.href)}" target="_blank" rel="noopener noreferrer">
+            <a class="reel-card${exhibit ? " reel-card-exhibit" : ""}" href="${escapeHtml(video.href)}" target="_blank" rel="noopener noreferrer">
               <span class="reel-thumb">
                 <img src="${escapeHtml(video.image)}" alt="${escapeHtml(video.alt || "")}">
+                ${exhibit ? '<span class="reel-play" aria-hidden="true"></span>' : ""}
               </span>
               <span class="reel-copy">
                 <span class="reel-kicker">
                   <img src="images/icons/instagram.png" alt="">
                   Instagram
                 </span>
-                <strong>Drawing process</strong>
+                <strong>${escapeHtml(video.heading || "Watch the video")}</strong>
                 <span>${escapeHtml(video.text)}</span>
                 <span class="btn reel-btn">${escapeHtml(video.button)}</span>
               </span>
