@@ -322,9 +322,9 @@ window.ARTWORKS = [
   {
     id: "eagle",
     title: "Feathers of a Nation",
-    media: "charcoal",
-    date: "August 2025",
-    dimensions: "24in x 18in",
+    media: "acrylic on canvas",
+    date: "April 2025",
+    dimensions: "14in x 11in",
     year: 2025,
     image: "images/fine-art/eagle.jpg",
     description: [
