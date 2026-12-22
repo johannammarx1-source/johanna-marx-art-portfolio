@@ -1096,6 +1096,116 @@ textarea {
   height: 16px;
 }
 
+.lightbox-excerpt {
+  margin-top: 1.05rem;
+  padding: 0.95rem 1rem 0.35rem;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(28, 28, 27, 0.08);
+}
+
+.excerpt-label {
+  margin: 0 0 0.7rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lightbox-excerpt p {
+  margin: 0 0 0.85rem;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.lightbox-excerpt em {
+  font-style: italic;
+}
+
+.story-link-card {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  width: min(100%, 480px);
+  margin-top: 1rem;
+  padding: 0.65rem;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(28, 28, 27, 0.12);
+  transform: rotate(-1deg);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.story-link-card:hover,
+.story-link-card:focus-visible {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 0 16px 32px rgba(28, 28, 27, 0.16);
+}
+
+.story-link-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 28%;
+  background: #1c1c1b;
+}
+
+.story-link-copy {
+  display: grid;
+  gap: 0.32rem;
+  justify-items: start;
+}
+
+.story-link-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.story-link-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1c1c1b;
+}
+
+.story-link-mark img {
+  width: 14px;
+  height: auto;
+}
+
+.story-link-copy strong {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 450;
+  line-height: 1.2;
+}
+
+.story-link-copy > span:not(.story-link-kicker):not(.btn) {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.story-link-btn {
+  margin-top: 0.2rem;
+  min-height: 36px;
+}
+
+.story-link-card:hover .story-link-btn,
+.story-link-card:focus-visible .story-link-btn {
+  background: var(--accent);
+}
+
 .lightbox-related {
   margin-top: 1.15rem;
 }
@@ -1727,8 +1837,13 @@ textarea {
   }
 
   .process-video,
-  .reel-card {
+  .reel-card,
+  .story-link-card {
     grid-template-columns: 1fr;
+  }
+
+  .story-link-card {
+    width: min(100%, 320px);
   }
 
   .reel-card {
@@ -1861,6 +1976,7 @@ textarea {
   .reel-thumb img,
   .reel-btn,
   .related-card,
+  .story-link-card,
   .frog-step,
   .lightbox-scroll-cue span,
   .muse-card {
@@ -1876,7 +1992,10 @@ textarea {
   .reel-card:focus-visible,
   .reel-card-exhibit,
   .reel-card-exhibit:hover,
-  .reel-card-exhibit:focus-visible {
+  .reel-card-exhibit:focus-visible,
+  .story-link-card,
+  .story-link-card:hover,
+  .story-link-card:focus-visible {
     transform: none;
   }
 

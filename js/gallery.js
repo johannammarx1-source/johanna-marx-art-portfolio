@@ -13,6 +13,8 @@
   const titleEl = lightbox.querySelector("#lightbox-title");
   const metaEl = lightbox.querySelector("#lightbox-meta");
   const descEl = lightbox.querySelector("#lightbox-description");
+  const excerptEl = lightbox.querySelector("#lightbox-excerpt");
+  const storyEl = lightbox.querySelector("#lightbox-story");
   const relatedEl = lightbox.querySelector("#lightbox-related");
   const museEl = lightbox.querySelector("#lightbox-muse");
   const videosEl = lightbox.querySelector("#lightbox-videos");
@@ -91,6 +93,59 @@
         return `<p>${html}</p>`;
       })
       .join("");
+  }
+
+  function italicize(text, italics) {
+    let html = escapeHtml(text);
+    (italics || []).forEach((phrase) => {
+      const safe = escapeHtml(phrase).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      html = html.replace(new RegExp(`\\b${safe}\\b`, "g"), `<em>${phrase}</em>`);
+    });
+    return html;
+  }
+
+  function renderExcerpt(excerpt) {
+    if (!excerpt || !excerptEl) {
+      if (excerptEl) {
+        excerptEl.hidden = true;
+        excerptEl.innerHTML = "";
+      }
+      return;
+    }
+    excerptEl.innerHTML = `
+      <p class="excerpt-label">${escapeHtml(excerpt.label || "Excerpt")}</p>
+      ${(excerpt.paragraphs || [])
+        .map((paragraph) => `<p>${italicize(paragraph, excerpt.italics)}</p>`)
+        .join("")}
+    `;
+    excerptEl.hidden = false;
+  }
+
+  function renderStoryLink(story) {
+    if (!story || !storyEl) {
+      if (storyEl) {
+        storyEl.hidden = true;
+        storyEl.innerHTML = "";
+      }
+      return;
+    }
+    storyEl.innerHTML = `
+      <a class="story-link-card" href="${escapeHtml(story.href)}" target="_blank" rel="noopener noreferrer">
+        <img src="${escapeHtml(story.image)}" alt="${escapeHtml(story.alt || "")}">
+        <span class="story-link-copy">
+          <span class="story-link-kicker">
+            <span class="story-link-mark" aria-hidden="true">
+              <img src="images/icons/medium.png" alt="">
+            </span>
+            Medium
+          </span>
+          <strong>${escapeHtml(story.title)}</strong>
+          <span>${escapeHtml(story.kicker || "Read the rest")}</span>
+          <span class="btn story-link-btn">${escapeHtml(story.button || "Read the story")}</span>
+        </span>
+      </a>
+    `;
+    storyEl.hidden = false;
   }
 
   function renderRelated(artwork) {
@@ -390,6 +445,8 @@
     descEl.hidden = !hasDescription;
     if (hasDescription) setTextWithItalics(descEl, artwork.description, artwork.italics);
     else descEl.innerHTML = "";
+    renderExcerpt(artwork.excerpt);
+    renderStoryLink(artwork.storyLink);
     renderRelated(artwork);
     renderMuse(artwork);
     renderVideos(artwork.videos);
