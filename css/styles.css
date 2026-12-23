@@ -1003,11 +1003,17 @@ textarea {
 }
 
 .lightbox-figure img,
+.lightbox-figure video,
 .lightbox-figure .placeholder {
   width: 100%;
   max-height: 62vh;
   object-fit: contain;
   background: #e7e2d8;
+}
+
+.lightbox-figure video {
+  display: block;
+  background: #111;
 }
 
 .lightbox-figure .placeholder {

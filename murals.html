@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=17">
+    <link rel="stylesheet" href="css/styles.css?v=51">
   </head>
   <body data-page="murals">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -39,8 +39,8 @@
             <h2><button class="mural-title" type="button" data-mural="juice-appeal">Juice Appeal Menu Board</button></h2>
             <p class="place">Berkeley, CA</p>
             <p class="when">October, 2026</p>
-            <p class="when">##in x ##in</p>
-            <p>A description of this mural will go here.</p>
+            <p class="when">approx. 6ft x 6ft</p>
+            <p>Redoing all the lettering on this menu board, including planning layout of the extended menu items.</p>
           </div>
         </article>
 
@@ -49,8 +49,8 @@
             <h2><button class="mural-title" type="button" data-mural="cat-pearl">Cat with a Pearl Earring</button></h2>
             <p class="place">Temecula, CA</p>
             <p class="when">August, 2025</p>
-            <p class="when">##in x ##in</p>
-            <p>A description of this mural will go here.</p>
+            <p class="when">approx. 3ft x 3ft</p>
+            <p>Painting my famous cat Smidge on a parking spot.</p>
           </div>
           <div class="mural-media reveal">
             <img src="images/murals/cat-with-a-pearl-earring.jpg" alt="Cat with a Pearl Earring mural">
@@ -68,9 +68,13 @@
           <h2 id="mural-lightbox-title"></h2>
           <p class="meta" id="mural-lightbox-meta"></p>
           <p id="mural-lightbox-description"></p>
+          <div id="mural-lightbox-muse" hidden></div>
         </div>
-        <div class="mural-progress" id="mural-lightbox-progress"></div>
+        <div id="mural-lightbox-progress"></div>
       </div>
+      <button class="lightbox-scroll-cue" type="button" hidden aria-label="Scroll for more">
+        <span aria-hidden="true"></span>
+      </button>
     </div>
 
     <footer class="site-footer">
@@ -95,9 +99,9 @@
         </div>
       </div>
     </footer>
-    <script src="js/mural-data.js?v=8"></script>
+    <script src="js/mural-data.js?v=9"></script>
     <script src="js/motion.js?v=1"></script>
-    <script src="js/murals.js?v=9"></script>
+    <script src="js/murals.js?v=10"></script>
     <script src="js/site.js?v=17"></script>
   </body>
 </html>

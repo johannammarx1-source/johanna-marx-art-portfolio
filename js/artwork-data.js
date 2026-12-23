@@ -2,9 +2,9 @@ window.ARTWORKS = [
   {
     id: "eighteen-items-still-life",
     title: "18 Items Still Life",
-    media: "Media forthcoming",
+    media: "acrylic on canvas",
     date: "2026",
-    dimensions: "##in x ##in",
+    dimensions: "24in x 20in",
     year: 2026,
     status: "In progress",
     image: "images/fine-art/eighteen-items-still-life.jpg",
@@ -45,14 +45,26 @@ window.ARTWORKS = [
   },
   {
     id: "lady",
-    title: "Lady",
-    media: "Media forthcoming",
+    title: "Skinny",
+    media: "acrylic on canvas",
     date: "2026",
-    dimensions: "##in x ##in",
+    dimensions: "24in x 12in",
     year: 2026,
     status: "In progress",
     image: "images/fine-art/lady.jpg",
-    description: "Placeholder description. Title, media, date, and notes for this piece will be added here.",
+    description:
+      "A piece exploring body image. Currently in-progress. I made a poetic Instagram video exploring why I can't seem to finish this piece.",
+    videos: [
+      {
+        kind: "instagram",
+        heading: "Why I can't finish this",
+        text: "A poetic video about the unfinished painting.",
+        button: "Watch on Instagram",
+        href: "https://www.instagram.com/p/DaQYP3RBXVu/",
+        image: "images/fine-art/skinny-reel.jpg",
+        alt: "Johanna Marx holding the unfinished Skinny painting",
+      },
+    ],
   },
   {
     id: "portrait",
