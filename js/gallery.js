@@ -273,7 +273,32 @@
     museEl.hidden = false;
   }
 
-  function renderVideos(videos) {
+  function renderReelStills(reel) {
+    if (!reel || !reel.images || !reel.images.length) return false;
+    const href = escapeHtml(reel.href);
+    videosEl.innerHTML = `
+      <div class="reel-stills">
+        ${reel.images
+          .map(
+            (still, index) => `
+              <a class="reel-still${index === 1 ? " reel-still-wide" : ""}" href="${href}" target="_blank" rel="noopener noreferrer">
+                <img src="${escapeHtml(still.image)}" alt="${escapeHtml(still.alt || "")}">
+              </a>
+            `
+          )
+          .join("")}
+      </div>
+      <a class="reel-stills-link" href="${href}" target="_blank" rel="noopener noreferrer">
+        <img src="images/icons/instagram.png" alt="">
+        ${escapeHtml(reel.linkLabel || "Watch the reel on Instagram")}
+      </a>
+    `;
+    videosEl.hidden = false;
+    return true;
+  }
+
+  function renderVideos(videos, reel) {
+    if (renderReelStills(reel)) return;
     if (!videos || !videos.length) {
       videosEl.hidden = true;
       videosEl.innerHTML = "";
@@ -506,7 +531,7 @@
     renderStoryLink(artwork.storyLink);
     renderRelated(artwork);
     renderMuse(artwork);
-    renderVideos(artwork.videos);
+    renderVideos(artwork.videos, artwork.reelStills);
     renderPoem(artwork.poem);
     if (artwork.inspiration) {
       inspirationTextEl.textContent = artwork.inspiration;

@@ -54,17 +54,24 @@ window.ARTWORKS = [
     image: "images/fine-art/lady.jpg",
     description:
       "A piece exploring body image. Currently in-progress. I made a poetic Instagram video exploring why I can't seem to finish this piece.",
-    videos: [
-      {
-        kind: "instagram",
-        heading: "Why I can't finish this",
-        text: "A poetic video about the unfinished painting.",
-        button: "Watch on Instagram",
-        href: "https://www.instagram.com/p/DaQYP3RBXVu/",
-        image: "images/fine-art/skinny-reel.jpg",
-        alt: "Johanna Marx holding the unfinished Skinny painting",
-      },
-    ],
+    reelStills: {
+      href: "https://www.instagram.com/p/DaQYP3RBXVu/",
+      linkLabel: "Watch the reel on Instagram",
+      images: [
+        {
+          image: "images/fine-art/skinny-reel-eyes.jpg",
+          alt: "Still from the Skinny reel, with eyes and the words feeling stuck and blocked",
+        },
+        {
+          image: "images/fine-art/skinny-reel-easel.jpg",
+          alt: "Still from the Skinny reel, the painting on an easel with the words Why can't I finish this painting?",
+        },
+        {
+          image: "images/fine-art/skinny-reel-holding.jpg",
+          alt: "Johanna Marx holding the unfinished Skinny painting",
+        },
+      ],
+    },
   },
   {
     id: "portrait",
