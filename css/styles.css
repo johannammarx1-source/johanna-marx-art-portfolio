@@ -2587,6 +2587,8 @@ body[data-page="process"] main {
 }
 
 .key-hand {
+  position: relative;
+  z-index: 2;
   height: 148px;
   display: grid;
   align-items: start;
@@ -2603,7 +2605,7 @@ body[data-page="process"] main {
 }
 
 .story-pin[data-step="1"] .key-shape {
-  animation: key-drop 980ms cubic-bezier(0.22, 0.7, 0.28, 1) forwards;
+  animation: key-drop 720ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
 }
 
 .key-plate {
@@ -2622,7 +2624,7 @@ body[data-page="process"] main {
 }
 
 .story-pin[data-step="1"] .key-plate {
-  animation: plate-clang 460ms ease 680ms;
+  animation: plate-clang 420ms ease 700ms;
 }
 
 .key-clang {
@@ -2633,15 +2635,13 @@ body[data-page="process"] main {
 }
 
 .story-pin[data-step="1"] .key-clang {
-  animation: clang-in 400ms ease 700ms forwards;
+  animation: clang-in 280ms ease 700ms forwards;
 }
 
 @keyframes key-drop {
   0% { transform: translateY(0) rotate(-8deg); }
-  62% { transform: translateY(156px) rotate(18deg); }
-  82% { transform: translateY(224px) rotate(78deg); }
-  92% { transform: translateY(212px) rotate(86deg); }
-  100% { transform: translateY(218px) rotate(90deg); }
+  70% { transform: translateY(160px) rotate(22deg); }
+  100% { transform: translateY(226px) rotate(90deg); }
 }
 
 @keyframes plate-clang {
@@ -2657,10 +2657,8 @@ body[data-page="process"] main {
 
 @keyframes key-drop-short {
   0% { transform: translateY(0) rotate(-8deg); }
-  62% { transform: translateY(92px) rotate(16deg); }
-  82% { transform: translateY(142px) rotate(78deg); }
-  92% { transform: translateY(132px) rotate(86deg); }
-  100% { transform: translateY(136px) rotate(90deg); }
+  70% { transform: translateY(90px) rotate(20deg); }
+  100% { transform: translateY(142px) rotate(90deg); }
 }
 
 .film-board {
