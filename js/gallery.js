@@ -552,6 +552,7 @@
                 <img src="${story.image}" alt="${story.item}: ${story.title}">
                 <span>${story.item}</span>
                 <strong>${story.title}</strong>
+                <span class="btn story-card-btn">Watch the reel</span>
               </a>
             `
           )

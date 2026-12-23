@@ -169,8 +169,10 @@
           card.style.setProperty("--peel", peel.toFixed(3));
         });
         const active = Math.min(cards.length - 1, Math.max(0, Math.round(progress * peelSteps)));
-        if (stageEl && cards[active] && rect.top < dialogRect.bottom - 80) {
-          stageEl.textContent = cards[active].dataset.stage;
+        if (stageEl) {
+          const stackVisible = rect.bottom > dialogRect.top + 72 && rect.top < dialogRect.bottom - 80;
+          stageEl.hidden = !stackVisible;
+          if (stackVisible && cards[active]) stageEl.textContent = cards[active].dataset.stage;
         }
       });
     };

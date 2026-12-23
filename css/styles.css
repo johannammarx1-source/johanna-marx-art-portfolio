@@ -1693,8 +1693,25 @@ textarea {
   font-size: 0.88rem;
 }
 
-.story-card:hover strong {
+.story-card .story-card-btn {
+  width: 100%;
+  min-height: 34px;
+  margin-top: 0.35rem;
+  padding: 0.28rem 0.4rem;
+  color: #fff;
+  font-size: 0.78rem;
+  transition: background-color 180ms ease;
+}
+
+.story-card:hover strong,
+.story-card:focus-visible strong {
   color: var(--accent);
+}
+
+.story-card:hover .story-card-btn,
+.story-card:focus-visible .story-card-btn {
+  background: var(--accent);
+  color: #fff;
 }
 
 .frog-process {
@@ -1836,7 +1853,7 @@ textarea {
 .frog-stack-card img {
   display: block;
   width: 100%;
-  height: calc(100% - 1.8rem);
+  height: calc(100% - 3.15rem);
   object-fit: contain;
   background: #f7f4ee;
 }
@@ -1847,6 +1864,11 @@ textarea {
   color: var(--muted);
   text-align: center;
   font-size: 0.9rem;
+}
+
+.frog-stack-card figcaption {
+  min-height: 2.5em;
+  line-height: 1.25;
 }
 
 .frog-step {
@@ -2143,6 +2165,7 @@ textarea {
   .reel-thumb img,
   .reel-btn,
   .reel-stills-link,
+  .story-card-btn,
   .related-card,
   .story-link-card,
   .award-link,
