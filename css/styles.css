@@ -2273,6 +2273,7 @@ body[data-page="process"] main {
 }
 
 .story-pin[data-steps="6"],
+.story-pin[data-steps="5"],
 .story-pin[data-steps="4"] {
   height: 280vh;
 }
