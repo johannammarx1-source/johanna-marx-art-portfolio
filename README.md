@@ -30,8 +30,7 @@ Then open `http://127.0.0.1:43127`.
 
 ## Still to fill in
 
-- Personal contact email
 - Substack URL
 - Remaining artwork photos
 - Mural dimensions, descriptions, and progress photos
-- Personal contact email. The form sends through Formspree. Confirm the first Formspree message in the inbox tied to that form if Formspree asks.
+- The contact form sends through Formspree. Confirm the first Formspree message in the inbox tied to that form if Formspree asks.
