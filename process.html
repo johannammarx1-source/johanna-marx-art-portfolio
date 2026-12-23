@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=38">
+    <link rel="stylesheet" href="css/styles.css?v=46">
   </head>
   <body data-page="process">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -201,7 +201,17 @@
             </figure>
             <div class="meditation-panel key-scene" data-panel="1">
               <div class="key-hand" aria-hidden="true">
-                <span class="key-shape"></span>
+                <svg class="key-shape" viewBox="0 0 72 168" focusable="false">
+                  <defs>
+                    <linearGradient id="key-brass" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#f0d7a2"/>
+                      <stop offset="0.45" stop-color="#c6a15a"/>
+                      <stop offset="1" stop-color="#8d6a32"/>
+                    </linearGradient>
+                  </defs>
+                  <path fill="url(#key-brass)" d="M36 6c-13.3 0-24 10.5-24 23.4 0 9.2 5.3 17.2 13.1 21.1v8.2h-4.4c-1.5 0-2.7 1.2-2.7 2.7v4.2c0 1.5 1.2 2.7 2.7 2.7h4.4V146c0 4.4 3.6 8 8 8h5.8c4.4 0 8-3.6 8-8v-18.2h8.6c1.4 0 2.5-1.1 2.5-2.5v-5.2c0-1.4-1.1-2.5-2.5-2.5h-8.6v-8.4h6.2c1.4 0 2.5-1.1 2.5-2.5v-4.6c0-1.4-1.1-2.5-2.5-2.5h-6.2V68.3h4.4c1.5 0 2.7-1.2 2.7-2.7v-4.2c0-1.5-1.2-2.7-2.7-2.7h-4.4v-8.2C54.7 46.6 60 38.6 60 29.4 60 16.5 49.3 6 36 6zm0 12.2c6.4 0 11.6 5 11.6 11.2S42.4 40.6 36 40.6s-11.6-5-11.6-11.2S29.6 18.2 36 18.2z"/>
+                  <path fill="#f7e7c4" opacity="0.55" d="M28.2 16.8c2.2-2.2 5.2-3.4 8.4-3.2-5.4.6-9.6 4.8-10.2 10.1-.4-2.6.2-5 1.8-6.9z"/>
+                </svg>
               </div>
               <div class="key-plate" aria-hidden="true"></div>
               <p class="key-clang">Clang!</p>
@@ -300,6 +310,6 @@
       </div>
     </footer>
     <script src="js/site.js?v=17"></script>
-    <script src="js/process.js?v=5"></script>
+    <script src="js/process.js?v=6"></script>
   </body>
 </html>

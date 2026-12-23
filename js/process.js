@@ -49,7 +49,7 @@
       let active = cards.length - 1;
       for (let index = 0; index < cards.length; index += 1) {
         const peel = clamp(progress * peelSteps - index, 0, 1);
-        if (peel < 0.55) {
+        if (peel < 0.28) {
           active = index;
           break;
         }

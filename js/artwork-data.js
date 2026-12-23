@@ -466,7 +466,19 @@ window.ARTWORKS = [
     dimensions: "approx. 12in x 9in",
     year: 2024,
     image: "images/fine-art/babadook.jpg",
-    description: "",
+    description:
+      "“The Babadook” is one of my favorite films, especially for its rich symbolism. I've drawn the Babadook figure many times, as I show in this video.",
+    videos: [
+      {
+        kind: "instagram",
+        heading: "Drawing the Babadook",
+        text: "A video of the Babadook figures I've drawn.",
+        button: "Watch on Instagram",
+        href: "https://www.instagram.com/p/DfKpNNQBS5K/",
+        image: "images/process/babadook.jpg",
+        alt: "Still from the Babadook drawing video",
+      },
+    ],
   },
   {
     id: "many-eyes",
