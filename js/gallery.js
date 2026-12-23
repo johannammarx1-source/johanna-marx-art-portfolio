@@ -13,6 +13,7 @@
   const titleEl = lightbox.querySelector("#lightbox-title");
   const metaEl = lightbox.querySelector("#lightbox-meta");
   const descEl = lightbox.querySelector("#lightbox-description");
+  const companionEl = lightbox.querySelector("#lightbox-companion");
   const awardEl = lightbox.querySelector("#lightbox-award");
   const excerptEl = lightbox.querySelector("#lightbox-excerpt");
   const storyEl = lightbox.querySelector("#lightbox-story");
@@ -103,6 +104,32 @@
       html = html.replace(new RegExp(`\\b${safe}\\b`, "g"), `<em>${phrase}</em>`);
     });
     return html;
+  }
+
+  function renderCompanion(artwork) {
+    const companion = artwork.companion;
+    if (!companion || !companionEl) {
+      if (companionEl) {
+        companionEl.hidden = true;
+        companionEl.innerHTML = "";
+      }
+      return;
+    }
+    const index = artworks.findIndex((piece) => piece.id === companion.id);
+    const image = `
+      <img src="${escapeHtml(companion.image)}" alt="${escapeHtml(companion.alt || companion.caption || "")}">
+    `;
+    companionEl.innerHTML = `
+      <figure class="photo-print companion-photo">
+        ${
+          index >= 0
+            ? `<button type="button" data-companion-index="${index}" aria-label="Open ${escapeHtml(companion.caption || "related piece")}">${image}</button>`
+            : image
+        }
+        <figcaption>${escapeHtml(companion.caption || "")}</figcaption>
+      </figure>
+    `;
+    companionEl.hidden = false;
   }
 
   function renderAward(award) {
@@ -463,7 +490,8 @@
     const artwork = artworks[index];
     currentIndex = index;
     titleEl.textContent = artwork.title;
-    const meta = [artwork.media, artwork.date, artwork.dimensions || "##in x ##in"];
+    const dimensions = artwork.dimensions === "" ? "" : artwork.dimensions || "##in x ##in";
+    const meta = [artwork.media, artwork.date, dimensions].filter(Boolean);
     if (artwork.status) meta.push(artwork.status);
     metaEl.textContent = meta.join(" · ");
     const hasDescription = Array.isArray(artwork.description)
@@ -472,6 +500,7 @@
     descEl.hidden = !hasDescription;
     if (hasDescription) setTextWithItalics(descEl, artwork.description, artwork.italics);
     else descEl.innerHTML = "";
+    renderCompanion(artwork);
     renderAward(artwork.award);
     renderExcerpt(artwork.excerpt);
     renderStoryLink(artwork.storyLink);
@@ -565,6 +594,18 @@
       dialogEl.scrollBy({ top: dialogEl.clientHeight * 0.72, behavior: "smooth" });
     });
   }
+
+  companionEl.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-companion-index]");
+    if (!button) return;
+    const index = Number(button.dataset.companionIndex);
+    if (!Number.isInteger(index) || index === currentIndex) return;
+    renderLightbox(index);
+    dialogEl.scrollTop = 0;
+    requestAnimationFrame(() => {
+      if (processScroll) processScroll.update();
+    });
+  });
 
   relatedEl.addEventListener("click", (event) => {
     const card = event.target.closest("[data-related-index]");

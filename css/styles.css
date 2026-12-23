@@ -1703,6 +1703,25 @@ textarea {
   transform: rotate(-1.4deg);
 }
 
+.companion-photo {
+  width: min(100%, 280px);
+  margin: 1.15rem auto 0.2rem;
+}
+
+.companion-photo button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.companion-photo button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .photo-single img,
 .photo-print img {
   display: block;
