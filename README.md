@@ -7,7 +7,7 @@ A static artist portfolio for Johanna Marx. The site is plain HTML, CSS, and van
 - `index.html` — home, with a featured artwork, Fine Art and Murals previews, and three process videos
 - `fine-art.html` — gallery grouped by year, with hover details and a lightbox
 - `murals.html` — mural projects. Click a mural title to open its details and progress photos.
-- `process.html` — process writing and video thumbnails that open the YouTube or Instagram posts
+- `process.html` — a scrolling version of the WiSE talk on meditative techniques for creativity, plus process video thumbnails
 - `about.html` — bio, portrait, and awards / C.V.
 - `contact.html` — inquiry form connected to Formspree, plus a Connect list of social links
 
